@@ -436,6 +436,10 @@ a.news-title:hover{color:var(--gold)}
 .news-meta{margin-top:.22rem;font-size:.88rem;color:var(--muted);line-height:1.6}
 .news-meta a{color:var(--gold);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(185,138,44,.4)}
 .news-date{font-size:.86rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.news-item.has-photo .news-body{display:flex;align-items:center;gap:1rem;min-width:0}
+.news-thumb{flex:0 0 132px;width:132px;aspect-ratio:3/2;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--ivory-2)}
+.news-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:620px){.news-thumb{flex-basis:104px;width:104px;border-radius:8px}}
 
 /* ── about ── */
 .greeting{display:grid;grid-template-columns:1fr;gap:1.3rem;max-width:76ch}
@@ -758,6 +762,17 @@ a.news-title:hover{color:var(--gold)}
         <a class="news-more" href="#contact">출강·강의 문의 바로가기 →</a>
       </div>
       <ul class="news-list">
+        <li class="news-item has-photo">
+          <span class="news-badge">활동 소식</span>
+          <div class="news-body">
+            <span class="news-thumb"><img src="images/gwanak_policy_20261222.jpg" alt="관악구 정책자문단 보건복지분과 위원장 최창보 명패" width="132" height="88" loading="lazy" decoding="async"></span>
+            <div>
+              <p class="news-title">관악구 정책자문단 전체회의 참석</p>
+              <p class="news-meta">관악구 보건복지분과 정책자문단 위원장으로 관악구청 대강당(8층)에서 열린 2026년 정책자문단 전체회의에 참석했습니다.</p>
+            </div>
+          </div>
+          <span class="news-date">2026. 12. 22.</span>
+        </li>
         <li class="news-item">
           <span class="news-badge is-live">펀딩 진행 중</span>
           <div>
