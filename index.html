@@ -853,6 +853,92 @@ a.news-title:hover{color:var(--gold)}
 .foot-links a:hover{color:#fff}
 .copyright{width:100%;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.08);font-size:.82rem;color:#7f8fa1}
 
+/* ── reviews (수강생 수기 후기 명함첩) ── */
+.reviews{background:radial-gradient(circle at 1px 1px, rgba(185,138,44,.11) 1.2px, transparent 1.6px) 0 0/24px 24px, linear-gradient(180deg,#fbf7ee 0%,#f5eddc 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.reviews .sec-lead{max-width:72ch}
+.rv-binder{position:relative;margin-top:2rem;padding:1.35rem 1.4rem 1.5rem;background:#fffdf7;border:1px solid #e1d4b8;border-radius:24px;box-shadow:0 18px 44px rgba(15,39,66,.09), inset 0 0 0 6px #fbf5e7, inset 0 0 0 7px rgba(185,138,44,.22)}
+.rv-binder-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;padding:0 .25rem 1rem;border-bottom:1px dashed #e0d2b3;margin-bottom:1.25rem}
+.rv-binder-title{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--serif);font-size:1.16rem;font-weight:700;color:var(--navy);line-height:1.4}
+.rv-binder-title::before{content:"";width:28px;height:2px;flex:none;background:linear-gradient(90deg,var(--gold),var(--gold-soft));border-radius:2px}
+.rv-binder-count{font-size:.82rem;font-weight:700;color:var(--gold-ink);background:var(--gold-pale);border:1px solid rgba(185,138,44,.35);border-radius:999px;padding:.22rem .8rem;white-space:nowrap}
+.rv-grid{display:grid;list-style:none;margin:0;padding:0;gap:1.15rem}
+.rv-grid--preview{grid-template-columns:repeat(3,1fr)}
+.rv-grid--all{grid-template-columns:repeat(4,1fr);gap:1rem}
+.reviews.rv-open .rv-grid--preview{display:none}
+.rv-card{display:flex;min-width:0}
+.rv-card-btn{width:100%;display:flex;flex-direction:column;text-align:left;background:#fff;border:1px solid #eadfc8;border-radius:16px;padding:.55rem .55rem .65rem;font-family:inherit;color:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(15,39,66,.07);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.rv-card-btn:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(15,39,66,.15);border-color:rgba(185,138,44,.65)}
+.rv-card-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rv-mount{position:relative;display:block;aspect-ratio:1/1;border-radius:11px;overflow:hidden;background:#f1e8d5;box-shadow:inset 0 0 0 1px rgba(15,39,66,.10)}
+.rv-mount img{display:block;width:100%;height:100%;object-fit:cover}
+.rv-card[data-color="pink"] .rv-mount{box-shadow:inset 0 0 0 2px rgba(224,138,158,.55)}
+.rv-card[data-color="mint"] .rv-mount{box-shadow:inset 0 0 0 2px rgba(106,196,190,.55)}
+.rv-card[data-color="yellow"] .rv-mount{box-shadow:inset 0 0 0 2px rgba(214,184,72,.55)}
+.rv-meta{display:flex;align-items:flex-start;gap:.45rem;padding:.55rem .15rem 0}
+.rv-no{flex:none;display:inline-flex;align-items:baseline;justify-content:center;min-width:3.15rem;font-family:var(--serif);font-weight:700;font-size:.92rem;line-height:1.3;color:var(--navy);background:var(--gold-pale);border:1px solid rgba(185,138,44,.4);border-radius:999px;padding:.12rem .45rem;font-variant-numeric:tabular-nums}
+.rv-of{font-family:var(--sans);font-size:.68rem;font-weight:700;color:var(--gold-ink);margin-left:1px}
+.rv-cap{font-size:.9rem;line-height:1.5;color:var(--ink-soft);font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rv-grid--all .rv-cap{font-size:.84rem}
+.rv-fold{margin-top:1.4rem;background:#fffdf8;border:1px solid #e5d8bc;border-radius:18px;box-shadow:0 6px 18px rgba(15,39,66,.05)}
+.rv-fold > summary{padding:1rem 1.25rem}
+.rv-fold .fold-body{padding:1.2rem 1.2rem 1.3rem}
+.rv-fold .fold-sub{max-width:70ch}
+.rv-fold .fold-sub,.rv-fold .fold-title{display:block}
+
+/* ── 수기 후기 라이트박스 (명함첩 넘기기) ── */
+body.rv-noscroll{overflow:hidden}
+.rv-lb{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:1rem}
+.rv-lb[hidden]{display:none}
+.rv-lb-backdrop{position:absolute;inset:0;background:rgba(7,19,33,.88);backdrop-filter:blur(3px)}
+.rv-lb-panel{position:relative;z-index:1;margin:0;display:flex;flex-direction:column;align-items:center;width:100%;max-width:700px}
+.rv-lb-stage{background:#fffdf7;border-radius:16px;padding:.6rem;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.rv-lb-stage img{display:block;width:min(86vw,640px);height:auto;max-height:70vh;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:#f1e8d5}
+.rv-lb-info{width:min(86vw,640px);margin-top:.9rem;text-align:center;color:#f4eee0}
+.rv-lb-no{display:inline-block;font-family:var(--serif);font-weight:700;font-size:.95rem;color:#f7e5b8;border:1px solid rgba(227,195,119,.55);border-radius:999px;padding:.14rem .8rem;margin-bottom:.45rem;font-variant-numeric:tabular-nums}
+.rv-lb-cap{margin:0;font-size:1.05rem;line-height:1.6;color:#fff;font-weight:500;text-wrap:balance}
+.rv-lb-hint{margin-top:.45rem;font-size:.8rem;color:#9fb0c2;line-height:1.5}
+.rv-lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(227,195,119,.55);background:rgba(10,27,46,.78);color:#f3e3bd;font-size:1rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3;transition:background .15s}
+.rv-lb-nav:hover{background:rgba(185,138,44,.95);color:#0a1b2e}
+.rv-lb-prev{left:10px}
+.rv-lb-next{right:10px}
+.rv-lb-x{position:fixed;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(227,195,119,.55);background:rgba(10,27,46,.78);color:#f3e3bd;font-size:1.05rem;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center}
+.rv-lb-x:hover{background:rgba(185,138,44,.95);color:#0a1b2e}
+@media (min-width:1000px){
+  .rv-lb-prev{left:calc(50% - 410px)}
+  .rv-lb-next{right:calc(50% - 410px)}
+}
+@media (max-width:1000px){
+  .rv-grid--all{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:820px){
+  .quickbar .quickbar-in{gap:.12rem}
+  .quickbar .quickbar-in a{padding:.3rem .56rem}
+  .rv-grid--preview{grid-template-columns:repeat(2,1fr);gap:.8rem}
+  .rv-binder{padding:1rem .9rem 1.1rem;border-radius:18px}
+  .rv-binder-title{font-size:1.05rem}
+  .rv-fold > summary{padding:.9rem 1rem}
+  .rv-fold .fold-body{padding:1rem .8rem 1.1rem}
+}
+@media (max-width:620px){
+  .rv-grid--all{grid-template-columns:repeat(2,1fr);gap:.7rem}
+  .rv-grid--preview{gap:.7rem}
+  .rv-card-btn{padding:.4rem .4rem .5rem;border-radius:13px}
+  .rv-mount{border-radius:9px}
+  .rv-meta{gap:.35rem;padding:.45rem .1rem 0}
+  .rv-no{min-width:2.75rem;font-size:.8rem;padding:.08rem .35rem}
+  .rv-of{font-size:.62rem}
+  .rv-cap{font-size:.8rem;line-height:1.45}
+  .rv-grid--all .rv-cap{font-size:.78rem}
+  .rv-binder{padding:.85rem .65rem .95rem;border-radius:16px}
+  .rv-binder-head{padding:0 .1rem .8rem;margin-bottom:.95rem}
+  .rv-lb-cap{font-size:.98rem}
+  .rv-lb-hint{display:none}
+  .rv-lb-nav{width:42px;height:42px;font-size:.9rem}
+  .rv-lb-stage{padding:.45rem;border-radius:14px}
+  .rv-fold .fold-body{padding:.8rem .55rem .9rem}
+  .rv-fold > summary{padding:.85rem .8rem}
+}
+
 @media (max-width:1140px){
   .chans{grid-template-columns:repeat(2,1fr)}
   .feat-grid{grid-template-columns:repeat(3,1fr);gap:1rem}
@@ -999,9 +1085,10 @@ a.news-title:hover{color:var(--gold)}
 <nav class="quickbar" id="quickbar" aria-label="페이지 빠른 이동">
   <div class="wrap quickbar-in">
     <span class="qb-label">바로가기</span>
-    <a href="#featured" data-spy="featured"><span class="qb-l">대표 강좌</span><span class="qb-s">대표 강좌</span></a>
+    <a href="#featured" data-spy="featured"><span class="qb-l">대표 강좌</span><span class="qb-s">대표강좌</span></a>
+    <a href="#reviews" data-spy="reviews"><span class="qb-l">수기 후기</span><span class="qb-s">수기후기</span></a>
     <a href="#lectures" data-spy="lectures"><span class="qb-l">74강 전체</span><span class="qb-s">74강</span></a>
-    <a href="#books" data-spy="books"><span class="qb-l">저서·전자책</span><span class="qb-s">저서·전자책</span></a>
+    <a href="#books" data-spy="books"><span class="qb-l">저서·전자책</span><span class="qb-s">저서</span></a>
     <a href="#about" data-spy="about"><span class="qb-l">경력·자격</span><span class="qb-s">경력</span></a>
     <a href="#contact" data-spy="contact" class="qb-cta">문의</a>
   </div>
@@ -1167,6 +1254,259 @@ a.news-title:hover{color:var(--gold)}
       </div>
     </div>
   </section>
+
+  <!-- REVIEWS — 수강생 수기 후기 명함첩 (28장 전량) -->
+  <section class="sec reviews" id="reviews" aria-labelledby="rvTitle">
+    <div class="wrap">
+      <span class="eyebrow">Reviews</span>
+      <h2 class="sec-title" id="rvTitle">수강생 수기 후기 명함첩</h2>
+      <p class="sec-lead">실제 강좌 현장에서 수강생분들이 포스트잇에 손수 적어 주신 후기 28장을, 한 장씩 반듯하게 펴고 보정해 명함첩처럼 한 칸씩 담았습니다. 카드를 누르면 크게 보시고, 명함첩을 넘기듯 ◀ ▶ 버튼(키보드 ← →)이나 좌우 스와이프로 넘겨 보실 수 있습니다.</p>
+
+      <div class="rv-binder">
+        <div class="rv-binder-head">
+          <span class="rv-binder-title">수강생 손글씨 후기 명함첩</span>
+          <span class="rv-binder-count" id="rvCount">미리보기 6장 · 전체 28장</span>
+        </div>
+
+        <ul class="rv-grid rv-grid--preview" id="rvPreview" aria-label="수강생 수기 후기 베스트 미리보기 6장">
+          <li class="rv-card" data-color="pink">
+            <button class="rv-card-btn" type="button" data-rv="1" aria-label="1번 수기 후기 크게 보기: 다른 지인에게도 추천하고 싶은 강의입니다">
+              <span class="rv-mount"><img src="reviews/review-01.webp" alt="수강생 수기 후기 1번 — 다른 지인에게도 추천하고 싶은 강의입니다" width="720" height="720" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">1<span class="rv-of">/28</span></span><span class="rv-cap">다른 지인에게도 추천하고 싶은 강의입니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="mint">
+            <button class="rv-card-btn" type="button" data-rv="2" aria-label="2번 수기 후기 크게 보기: 연금에 대한 인식이 매우 긍정적으로 바뀌었습니다">
+              <span class="rv-mount"><img src="reviews/review-02.webp" alt="수강생 수기 후기 2번 — 연금에 대한 인식이 매우 긍정적으로 바뀌었습니다" width="720" height="720" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">2<span class="rv-of">/28</span></span><span class="rv-cap">연금에 대한 인식이 매우 긍정적으로 바뀌었습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="yellow">
+            <button class="rv-card-btn" type="button" data-rv="3" aria-label="3번 수기 후기 크게 보기: 쉽고 친절한 강의였습니다, 감사합니다!">
+              <span class="rv-mount"><img src="reviews/review-03.webp" alt="수강생 수기 후기 3번 — 쉽고 친절한 강의였습니다, 감사합니다!" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">3<span class="rv-of">/28</span></span><span class="rv-cap">쉽고 친절한 강의였습니다, 감사합니다!</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="mint">
+            <button class="rv-card-btn" type="button" data-rv="4" aria-label="4번 수기 후기 크게 보기: 간략하지만 명쾌하게 강의를 잘 해주셔서 많은 도움이 되었습니다">
+              <span class="rv-mount"><img src="reviews/review-04.webp" alt="수강생 수기 후기 4번 — 간략하지만 명쾌하게 강의를 잘 해주셔서 많은 도움이 되었습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">4<span class="rv-of">/28</span></span><span class="rv-cap">간략하지만 명쾌하게 강의를 잘 해주셔서 많은 도움이 되었습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="pink">
+            <button class="rv-card-btn" type="button" data-rv="5" aria-label="5번 수기 후기 크게 보기: 알지 못했던 점을 알게 되어서 좋았습니다">
+              <span class="rv-mount"><img src="reviews/review-05.webp" alt="수강생 수기 후기 5번 — 알지 못했던 점을 알게 되어서 좋았습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">5<span class="rv-of">/28</span></span><span class="rv-cap">알지 못했던 점을 알게 되어서 좋았습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="yellow">
+            <button class="rv-card-btn" type="button" data-rv="6" aria-label="6번 수기 후기 크게 보기: 노후의 삶에 대한 전반적인 지침, 올바른 방향을 설정하게 해 주셔서 좋았습니다">
+              <span class="rv-mount"><img src="reviews/review-06.webp" alt="수강생 수기 후기 6번 — 노후의 삶에 대한 전반적인 지침, 올바른 방향을 설정하게 해 주셔서 좋았습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">6<span class="rv-of">/28</span></span><span class="rv-cap">노후의 삶에 대한 전반적인 지침, 올바른 방향을 설정하게 해 주셔서 좋았습니다</span></span>
+            </button>
+          </li>
+        </ul>
+
+        <details class="fold rv-fold" id="rvFold">
+          <summary class="fold-sum">
+            <span class="fold-head">
+              <span class="fold-title"><span class="ft-a">명함첩 전체 28장 펼치기</span><span class="ft-b">명함첩 전체 28장 (1/28 ~ 28/28)</span></span>
+              <span class="fold-sub">분홍·민트·노랑 포스트잇에 손수 적어 주신 후기 28장 전부를 번호 순서대로 담았습니다. 개인정보가 적힌 부분은 보호 처리했습니다.</span>
+            </span>
+            <span class="fold-toggle" aria-hidden="true"><span class="ft-a">전체 펼치기</span><span class="ft-b">접기</span><span class="chev"></span></span>
+          </summary>
+          <div class="fold-body rv-fold-body">
+            <ul class="rv-grid rv-grid--all" id="rvAll" aria-label="수강생 수기 후기 전체 28장">
+          <li class="rv-card" data-color="pink">
+            <button class="rv-card-btn" type="button" data-rv="1" aria-label="1번 수기 후기 크게 보기: 다른 지인에게도 추천하고 싶은 강의입니다">
+              <span class="rv-mount"><img src="reviews/review-01.webp" alt="수강생 수기 후기 1번 — 다른 지인에게도 추천하고 싶은 강의입니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">1<span class="rv-of">/28</span></span><span class="rv-cap">다른 지인에게도 추천하고 싶은 강의입니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="mint">
+            <button class="rv-card-btn" type="button" data-rv="2" aria-label="2번 수기 후기 크게 보기: 연금에 대한 인식이 매우 긍정적으로 바뀌었습니다">
+              <span class="rv-mount"><img src="reviews/review-02.webp" alt="수강생 수기 후기 2번 — 연금에 대한 인식이 매우 긍정적으로 바뀌었습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">2<span class="rv-of">/28</span></span><span class="rv-cap">연금에 대한 인식이 매우 긍정적으로 바뀌었습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="yellow">
+            <button class="rv-card-btn" type="button" data-rv="3" aria-label="3번 수기 후기 크게 보기: 쉽고 친절한 강의였습니다, 감사합니다!">
+              <span class="rv-mount"><img src="reviews/review-03.webp" alt="수강생 수기 후기 3번 — 쉽고 친절한 강의였습니다, 감사합니다!" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">3<span class="rv-of">/28</span></span><span class="rv-cap">쉽고 친절한 강의였습니다, 감사합니다!</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="mint">
+            <button class="rv-card-btn" type="button" data-rv="4" aria-label="4번 수기 후기 크게 보기: 간략하지만 명쾌하게 강의를 잘 해주셔서 많은 도움이 되었습니다">
+              <span class="rv-mount"><img src="reviews/review-04.webp" alt="수강생 수기 후기 4번 — 간략하지만 명쾌하게 강의를 잘 해주셔서 많은 도움이 되었습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">4<span class="rv-of">/28</span></span><span class="rv-cap">간략하지만 명쾌하게 강의를 잘 해주셔서 많은 도움이 되었습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="pink">
+            <button class="rv-card-btn" type="button" data-rv="5" aria-label="5번 수기 후기 크게 보기: 알지 못했던 점을 알게 되어서 좋았습니다">
+              <span class="rv-mount"><img src="reviews/review-05.webp" alt="수강생 수기 후기 5번 — 알지 못했던 점을 알게 되어서 좋았습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">5<span class="rv-of">/28</span></span><span class="rv-cap">알지 못했던 점을 알게 되어서 좋았습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="yellow">
+            <button class="rv-card-btn" type="button" data-rv="6" aria-label="6번 수기 후기 크게 보기: 노후의 삶에 대한 전반적인 지침, 올바른 방향을 설정하게 해 주셔서 좋았습니다">
+              <span class="rv-mount"><img src="reviews/review-06.webp" alt="수강생 수기 후기 6번 — 노후의 삶에 대한 전반적인 지침, 올바른 방향을 설정하게 해 주셔서 좋았습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">6<span class="rv-of">/28</span></span><span class="rv-cap">노후의 삶에 대한 전반적인 지침, 올바른 방향을 설정하게 해 주셔서 좋았습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="pink">
+            <button class="rv-card-btn" type="button" data-rv="7" aria-label="7번 수기 후기 크게 보기: 부모님과 저의 노후뿐 아니라 자녀들의 장래까지 생각해 볼 수 있는 시간이었습니다">
+              <span class="rv-mount"><img src="reviews/review-07.webp" alt="수강생 수기 후기 7번 — 부모님과 저의 노후뿐 아니라 자녀들의 장래까지 생각해 볼 수 있는 시간이었습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">7<span class="rv-of">/28</span></span><span class="rv-cap">부모님과 저의 노후뿐 아니라 자녀들의 장래까지 생각해 볼 수 있는 시간이었습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="mint">
+            <button class="rv-card-btn" type="button" data-rv="8" aria-label="8번 수기 후기 크게 보기: 개념 설명과 실제 사례 설명이 유익하고 도움이 많이 되었습니다">
+              <span class="rv-mount"><img src="reviews/review-08.webp" alt="수강생 수기 후기 8번 — 개념 설명과 실제 사례 설명이 유익하고 도움이 많이 되었습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">8<span class="rv-of">/28</span></span><span class="rv-cap">개념 설명과 실제 사례 설명이 유익하고 도움이 많이 되었습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="yellow">
+            <button class="rv-card-btn" type="button" data-rv="9" aria-label="9번 수기 후기 크게 보기: 노후대책·노후설계에 대한 강의 잘 들었습니다 — 든든합니다">
+              <span class="rv-mount"><img src="reviews/review-09.webp" alt="수강생 수기 후기 9번 — 노후대책·노후설계에 대한 강의 잘 들었습니다 — 든든합니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">9<span class="rv-of">/28</span></span><span class="rv-cap">노후대책·노후설계에 대한 강의 잘 들었습니다 — 든든합니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="pink">
+            <button class="rv-card-btn" type="button" data-rv="10" aria-label="10번 수기 후기 크게 보기: 어디서도 들을 수 없었던 아주 유용한 수업이었습니다">
+              <span class="rv-mount"><img src="reviews/review-10.webp" alt="수강생 수기 후기 10번 — 어디서도 들을 수 없었던 아주 유용한 수업이었습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">10<span class="rv-of">/28</span></span><span class="rv-cap">어디서도 들을 수 없었던 아주 유용한 수업이었습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="mint">
+            <button class="rv-card-btn" type="button" data-rv="11" aria-label="11번 수기 후기 크게 보기: 노후준비는 지금부터 당장 해야겠다는 배움을 얻었습니다">
+              <span class="rv-mount"><img src="reviews/review-11.webp" alt="수강생 수기 후기 11번 — 노후준비는 지금부터 당장 해야겠다는 배움을 얻었습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">11<span class="rv-of">/28</span></span><span class="rv-cap">노후준비는 지금부터 당장 해야겠다는 배움을 얻었습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="yellow">
+            <button class="rv-card-btn" type="button" data-rv="12" aria-label="12번 수기 후기 크게 보기: 좋은 강의 너무 유익하였습니다 — 국민연금·사랑·관계, 모두 행복 백세시대">
+              <span class="rv-mount"><img src="reviews/review-12.webp" alt="수강생 수기 후기 12번 — 좋은 강의 너무 유익하였습니다 — 국민연금·사랑·관계, 모두 행복 백세시대" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">12<span class="rv-of">/28</span></span><span class="rv-cap">좋은 강의 너무 유익하였습니다 — 국민연금·사랑·관계, 모두 행복 백세시대</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="pink">
+            <button class="rv-card-btn" type="button" data-rv="13" aria-label="13번 수기 후기 크게 보기: 나뿐만 아니라 가족의 국민연금도 다시 챙겨보고 관리하게 되었어요">
+              <span class="rv-mount"><img src="reviews/review-13.webp" alt="수강생 수기 후기 13번 — 나뿐만 아니라 가족의 국민연금도 다시 챙겨보고 관리하게 되었어요" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">13<span class="rv-of">/28</span></span><span class="rv-cap">나뿐만 아니라 가족의 국민연금도 다시 챙겨보고 관리하게 되었어요</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="mint">
+            <button class="rv-card-btn" type="button" data-rv="14" aria-label="14번 수기 후기 크게 보기: 연금 납부를 해야겠다는 생각이 드는 강의 내용이 좋았습니다">
+              <span class="rv-mount"><img src="reviews/review-14.webp" alt="수강생 수기 후기 14번 — 연금 납부를 해야겠다는 생각이 드는 강의 내용이 좋았습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">14<span class="rv-of">/28</span></span><span class="rv-cap">연금 납부를 해야겠다는 생각이 드는 강의 내용이 좋았습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="yellow">
+            <button class="rv-card-btn" type="button" data-rv="15" aria-label="15번 수기 후기 크게 보기: 모든 노인들의 삶에 꼭 필요한 내용들입니다">
+              <span class="rv-mount"><img src="reviews/review-15.webp" alt="수강생 수기 후기 15번 — 모든 노인들의 삶에 꼭 필요한 내용들입니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">15<span class="rv-of">/28</span></span><span class="rv-cap">모든 노인들의 삶에 꼭 필요한 내용들입니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="mint">
+            <button class="rv-card-btn" type="button" data-rv="16" aria-label="16번 수기 후기 크게 보기: 상속과 절세에 관해 잘 이해했습니다">
+              <span class="rv-mount"><img src="reviews/review-16.webp" alt="수강생 수기 후기 16번 — 상속과 절세에 관해 잘 이해했습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">16<span class="rv-of">/28</span></span><span class="rv-cap">상속과 절세에 관해 잘 이해했습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="pink">
+            <button class="rv-card-btn" type="button" data-rv="17" aria-label="17번 수기 후기 크게 보기: 100세 인생 후반과 삶에 대한 지침, 국민연금에 대한 의문 해결에 감사드립니다">
+              <span class="rv-mount"><img src="reviews/review-17.webp" alt="수강생 수기 후기 17번 — 100세 인생 후반과 삶에 대한 지침, 국민연금에 대한 의문 해결에 감사드립니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">17<span class="rv-of">/28</span></span><span class="rv-cap">100세 인생 후반과 삶에 대한 지침, 국민연금에 대한 의문 해결에 감사드립니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="pink">
+            <button class="rv-card-btn" type="button" data-rv="18" aria-label="18번 수기 후기 크게 보기: 실용적인 내용이어서 좋았습니다. 실질적 방법을 알려주신 게 인상적이었습니다">
+              <span class="rv-mount"><img src="reviews/review-18.webp" alt="수강생 수기 후기 18번 — 실용적인 내용이어서 좋았습니다. 실질적 방법을 알려주신 게 인상적이었습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">18<span class="rv-of">/28</span></span><span class="rv-cap">실용적인 내용이어서 좋았습니다. 실질적 방법을 알려주신 게 인상적이었습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="mint">
+            <button class="rv-card-btn" type="button" data-rv="19" aria-label="19번 수기 후기 크게 보기: 국민연금·노후대책·증여·상속에 대해 좋은 강의 감사했습니다">
+              <span class="rv-mount"><img src="reviews/review-19.webp" alt="수강생 수기 후기 19번 — 국민연금·노후대책·증여·상속에 대해 좋은 강의 감사했습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">19<span class="rv-of">/28</span></span><span class="rv-cap">국민연금·노후대책·증여·상속에 대해 좋은 강의 감사했습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="yellow">
+            <button class="rv-card-btn" type="button" data-rv="20" aria-label="20번 수기 후기 크게 보기: 100세시대 노후의 성공전략을 배우게 됩니다 — 밝은 노후로 나아갈 동기를 주셨습니다">
+              <span class="rv-mount"><img src="reviews/review-20.webp" alt="수강생 수기 후기 20번 — 100세시대 노후의 성공전략을 배우게 됩니다 — 밝은 노후로 나아갈 동기를 주셨습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">20<span class="rv-of">/28</span></span><span class="rv-cap">100세시대 노후의 성공전략을 배우게 됩니다 — 밝은 노후로 나아갈 동기를 주셨습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="mint">
+            <button class="rv-card-btn" type="button" data-rv="21" aria-label="21번 수기 후기 크게 보기: 연금 질문을 잘 해주셔서 궁금증이 해소되었습니다">
+              <span class="rv-mount"><img src="reviews/review-21.webp" alt="수강생 수기 후기 21번 — 연금 질문을 잘 해주셔서 궁금증이 해소되었습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">21<span class="rv-of">/28</span></span><span class="rv-cap">연금 질문을 잘 해주셔서 궁금증이 해소되었습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="pink">
+            <button class="rv-card-btn" type="button" data-rv="22" aria-label="22번 수기 후기 크게 보기: 강사님의 이력과 강의 목차가 너무 좋습니다">
+              <span class="rv-mount"><img src="reviews/review-22.webp" alt="수강생 수기 후기 22번 — 강사님의 이력과 강의 목차가 너무 좋습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">22<span class="rv-of">/28</span></span><span class="rv-cap">강사님의 이력과 강의 목차가 너무 좋습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="pink">
+            <button class="rv-card-btn" type="button" data-rv="23" aria-label="23번 수기 후기 크게 보기: 세금폭탄을 피하기 위한 다양한 방법을 알려주셔서 도움이 많이 되었습니다">
+              <span class="rv-mount"><img src="reviews/review-23.webp" alt="수강생 수기 후기 23번 — 세금폭탄을 피하기 위한 다양한 방법을 알려주셔서 도움이 많이 되었습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">23<span class="rv-of">/28</span></span><span class="rv-cap">세금폭탄을 피하기 위한 다양한 방법을 알려주셔서 도움이 많이 되었습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="mint">
+            <button class="rv-card-btn" type="button" data-rv="24" aria-label="24번 수기 후기 크게 보기: 전반적으로 노후준비에 대한 이해도가 좋았습니다">
+              <span class="rv-mount"><img src="reviews/review-24.webp" alt="수강생 수기 후기 24번 — 전반적으로 노후준비에 대한 이해도가 좋았습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">24<span class="rv-of">/28</span></span><span class="rv-cap">전반적으로 노후준비에 대한 이해도가 좋았습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="pink">
+            <button class="rv-card-btn" type="button" data-rv="25" aria-label="25번 수기 후기 크게 보기: 첫 강의가 쉬운 시청각자료로 진행되어 이해가 잘 되었습니다">
+              <span class="rv-mount"><img src="reviews/review-25.webp" alt="수강생 수기 후기 25번 — 첫 강의가 쉬운 시청각자료로 진행되어 이해가 잘 되었습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">25<span class="rv-of">/28</span></span><span class="rv-cap">첫 강의가 쉬운 시청각자료로 진행되어 이해가 잘 되었습니다</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="pink">
+            <button class="rv-card-btn" type="button" data-rv="26" aria-label="26번 수기 후기 크게 보기: 막연하게 생각했던 국민연금·상속·증여에 관심 갖게 해 준 교육이었어요">
+              <span class="rv-mount"><img src="reviews/review-26.webp" alt="수강생 수기 후기 26번 — 막연하게 생각했던 국민연금·상속·증여에 관심 갖게 해 준 교육이었어요" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">26<span class="rv-of">/28</span></span><span class="rv-cap">막연하게 생각했던 국민연금·상속·증여에 관심 갖게 해 준 교육이었어요</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="mint">
+            <button class="rv-card-btn" type="button" data-rv="27" aria-label="27번 수기 후기 크게 보기: 노후준비·연금 기초지식이 없었는데 조금 가닥이 생겼어요">
+              <span class="rv-mount"><img src="reviews/review-27.webp" alt="수강생 수기 후기 27번 — 노후준비·연금 기초지식이 없었는데 조금 가닥이 생겼어요" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">27<span class="rv-of">/28</span></span><span class="rv-cap">노후준비·연금 기초지식이 없었는데 조금 가닥이 생겼어요</span></span>
+            </button>
+          </li>
+          <li class="rv-card" data-color="mint">
+            <button class="rv-card-btn" type="button" data-rv="28" aria-label="28번 수기 후기 크게 보기: 국민연금 크레딧제도·추납·반납 등 새롭게 유익한 정보를 얻었습니다">
+              <span class="rv-mount"><img src="reviews/review-28.webp" alt="수강생 수기 후기 28번 — 국민연금 크레딧제도·추납·반납 등 새롭게 유익한 정보를 얻었습니다" width="720" height="720" loading="lazy" decoding="async"></span>
+              <span class="rv-meta"><span class="rv-no">28<span class="rv-of">/28</span></span><span class="rv-cap">국민연금 크레딧제도·추납·반납 등 새롭게 유익한 정보를 얻었습니다</span></span>
+            </button>
+          </li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 수기 후기 라이트박스 (명함첩 넘기기) -->
+  <div class="rv-lb" id="rvLb" role="dialog" aria-modal="true" aria-label="수강생 수기 후기 크게 보기" hidden>
+    <div class="rv-lb-backdrop" data-rv-close></div>
+    <figure class="rv-lb-panel">
+      <button class="rv-lb-x" type="button" aria-label="닫기" data-rv-close>✕</button>
+      <button class="rv-lb-nav rv-lb-prev" type="button" aria-label="이전 후기 (←)">◀</button>
+      <div class="rv-lb-stage"><img id="rvLbImg" src="" alt="" width="720" height="720"></div>
+      <button class="rv-lb-nav rv-lb-next" type="button" aria-label="다음 후기 (→)">▶</button>
+      <figcaption class="rv-lb-info">
+        <span class="rv-lb-no" id="rvLbNo">1 / 28</span>
+        <p class="rv-lb-cap" id="rvLbCap"></p>
+        <p class="rv-lb-hint">← → 또는 좌우 스와이프로 명함첩 넘기기 · Esc 닫기</p>
+      </figcaption>
+    </figure>
+  </div>
 
   <!-- LECTURES -->
   <section class="sec" id="lectures">
@@ -1631,6 +1971,7 @@ a.news-title:hover{color:var(--gold)}
       <a href="#about">연구소 소개</a>
       <a href="#news">새 소식</a>
       <a href="#lectures">강의 74강</a>
+      <a href="#reviews">수기 후기</a>
       <a href="#books">저서</a>
       <a href="https://www.youtube.com/@100years_oldlife" target="_blank" rel="noopener">유튜브</a>
       <a href="https://blog.naver.com/100life_happylab" target="_blank" rel="noopener">블로그</a>
@@ -1803,6 +2144,92 @@ a.news-title:hover{color:var(--gold)}
   render();
 })();
 
+</script>
+<script>
+/* 수기 후기 명함첩 — 라이트박스(◀ ▶ · ← → · 스와이프 · Esc) + 전체 펼치기 */
+(function(){
+  var CAPS = [];
+  Array.prototype.forEach.call(document.querySelectorAll('#rvAll .rv-cap'), function(n){ CAPS.push(n.textContent); });
+  var lb = document.getElementById('rvLb');
+  if (!lb || !CAPS.length) return;
+  var img = document.getElementById('rvLbImg');
+  var noEl = document.getElementById('rvLbNo');
+  var capEl = document.getElementById('rvLbCap');
+  var cur = 0, lastFocus = null;
+  function srcOf(i){ return 'reviews/review-' + (i < 9 ? '0' : '') + (i + 1) + '.webp'; }
+  function show(i){
+    var n = CAPS.length;
+    cur = ((i % n) + n) % n;
+    img.src = srcOf(cur);
+    img.alt = '수강생 수기 후기 ' + (cur + 1) + '번 — ' + CAPS[cur];
+    noEl.textContent = (cur + 1) + ' / ' + n;
+    capEl.textContent = CAPS[cur];
+    [cur - 1, cur + 1].forEach(function(k){
+      var j = ((k % n) + n) % n;
+      var pre = new Image(); pre.src = srcOf(j);
+    });
+  }
+  function openLb(i, trigger){
+    lastFocus = trigger || document.activeElement;
+    show(i);
+    lb.hidden = false;
+    document.body.classList.add('rv-noscroll');
+    var x = lb.querySelector('.rv-lb-x');
+    if (x) x.focus();
+  }
+  function closeLb(){
+    lb.hidden = true;
+    document.body.classList.remove('rv-noscroll');
+    img.removeAttribute('src');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    var card = t.closest ? t.closest('[data-rv]') : null;
+    if (card && !lb.contains(card)){
+      openLb(parseInt(card.getAttribute('data-rv'), 10) - 1, card);
+      return;
+    }
+    if (!lb.hidden && t.closest && t.closest('[data-rv-close]')) closeLb();
+  });
+  lb.querySelector('.rv-lb-prev').addEventListener('click', function(){ show(cur - 1); });
+  lb.querySelector('.rv-lb-next').addEventListener('click', function(){ show(cur + 1); });
+  document.addEventListener('keydown', function(e){
+    if (lb.hidden) return;
+    if (e.key === 'Escape'){ closeLb(); }
+    else if (e.key === 'ArrowLeft'){ e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'ArrowRight'){ e.preventDefault(); show(cur + 1); }
+    else if (e.key === 'Tab'){
+      var f = lb.querySelectorAll('button');
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      else if (!lb.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+    }
+  });
+  var tx = null, ty = null;
+  lb.addEventListener('touchstart', function(e){
+    if (e.touches.length === 1){ tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
+  }, { passive: true });
+  lb.addEventListener('touchend', function(e){
+    if (tx === null) return;
+    var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    tx = null; ty = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) show(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  var fold = document.getElementById('rvFold');
+  var sec = document.getElementById('reviews');
+  var cnt = document.getElementById('rvCount');
+  if (fold && sec){
+    var sync = function(){
+      sec.classList.toggle('rv-open', fold.open);
+      if (cnt) cnt.textContent = fold.open ? '전체 28장 펼침 · 1/28 ~ 28/28' : '미리보기 6장 · 전체 28장';
+    };
+    fold.addEventListener('toggle', sync);
+    sync();
+  }
+})();
 </script>
 </body>
 </html>
