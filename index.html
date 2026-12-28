@@ -448,7 +448,7 @@
 <style>
 :root{
   --navy:#0f2742; --navy-deep:#0a1b2e; --navy-soft:#1b3a5a;
-  --gold:#b98a2c; --gold-soft:#e3c377; --gold-pale:#f6ead0;
+  --gold:#b98a2c; --gold-soft:#e3c377; --gold-pale:#f6ead0; --gold-ink:#8a5f14;
   --ivory:#fbf7ef; --ivory-2:#f5eddf; --paper:#ffffff;
   --ink:#1a2333; --ink-soft:#3d4a5e; --muted:#6b7686;
   --line:#e4dac7;
@@ -456,9 +456,10 @@
   --sans:'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
   --shadow:0 12px 34px rgba(15,39,66,.09);
   --wrap:1180px;
+  --headH:72px; --quickH:52px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--headH) + var(--quickH) + 16px);-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--ivory);color:var(--ink);
   font-family:var(--sans);font-size:18px;line-height:1.78;
@@ -473,7 +474,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--navy);padding:.8rem 1.2rem;z-index:200}
 .skip:focus{left:1rem;top:1rem}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 1.6rem}
-.sec{padding:5.2rem 0}
+.sec{padding:4.6rem 0}
 .sec--paper{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .eyebrow::before{content:"";width:30px;height:2px;background:currentColor;flex:none}
@@ -485,7 +486,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* ── header ── */
 .site-head{position:sticky;top:0;z-index:100;background:rgba(10,27,46,.97);border-bottom:1px solid rgba(227,195,119,.3);backdrop-filter:blur(6px)}
-.head-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px}
+.head-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--headH)}
 .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:#fff}
 .brand-mark{width:43px;height:43px;flex:none;display:block}
 .svg-defs{position:absolute;width:0;height:0;overflow:hidden}
@@ -505,6 +506,19 @@ ul,ol{margin:0;padding:0;list-style:none}
 .menu-btn[aria-expanded="true"] .bars::before{transform:translateY(5px) rotate(45deg)}
 .menu-btn[aria-expanded="true"] .bars::after{transform:translateY(-5px) rotate(-45deg)}
 
+/* ── quick jump bar ── */
+.quickbar{position:sticky;top:var(--headH);z-index:90;background:rgba(251,247,239,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(15,39,66,.06)}
+.quickbar-in{display:flex;align-items:center;gap:.3rem;min-height:var(--quickH);overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.quickbar-in::-webkit-scrollbar{display:none}
+.qb-label{flex:none;font-size:.7rem;font-weight:700;letter-spacing:.16em;color:var(--gold);padding-right:.55rem;text-transform:uppercase;white-space:nowrap}
+.quickbar a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:.3rem .9rem;border-radius:999px;border:1px solid transparent;font-size:.95rem;font-weight:700;color:var(--navy);text-decoration:none;white-space:nowrap;transition:.15s}
+.quickbar a:hover{background:#fff;border-color:var(--line)}
+.quickbar a.is-active{background:var(--navy);border-color:var(--navy);color:#fff}
+.quickbar a.qb-cta{background:linear-gradient(180deg,#d9b468,#bc8d2b);color:#20180a;margin-left:auto}
+.quickbar a.qb-cta:hover{filter:brightness(1.05);border-color:transparent}
+.quickbar a.qb-cta.is-active{box-shadow:0 0 0 2px rgba(15,39,66,.25)}
+.quickbar .qb-s{display:none}
+
 /* ── hero ── */
 .hero{position:relative;overflow:hidden;color:#f7f2e7;
   background:
@@ -514,22 +528,26 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
   background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 120px);}
-.hero-inner{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:3.4rem;align-items:center;padding:4.4rem 0 3.4rem}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:3.4rem;align-items:center;padding:3.6rem 0 3.2rem}
 .hero .eyebrow{color:var(--gold-soft)}
 .hero-tags{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .95rem}
 .brand-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.36rem .9rem .34rem;border-radius:999px;background:linear-gradient(135deg,rgba(227,195,119,.26),rgba(227,195,119,.07));border:1px solid rgba(227,195,119,.8);color:#f8ebc9;font-family:var(--serif);font-size:clamp(.92rem,1.5vw,1.05rem);font-weight:700;letter-spacing:.01em;line-height:1.3;box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12)}
 .brand-badge::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--gold-soft);box-shadow:0 0 0 3px rgba(227,195,119,.22)}
-.hero h1{font-size:clamp(2.05rem,4.6vw,3.5rem);margin:1.1rem 0 1.3rem;color:#fff;letter-spacing:-.02em}
+.hero h1{font-size:clamp(2.05rem,4.6vw,3.5rem);margin:1.1rem 0 1.2rem;color:#fff;letter-spacing:-.02em}
 .hero h1 em{font-style:normal;color:var(--gold-soft)}
 .hero h1 .nw{white-space:nowrap}
-.hero-keys{display:flex;flex-wrap:wrap;gap:.4rem .4rem;margin:-.35rem 0 1.15rem;padding:0;list-style:none}
+.hero-keys{display:flex;flex-wrap:wrap;gap:.4rem .4rem;margin:-.35rem 0 1.1rem;padding:0;list-style:none}
 .hero-keys li{display:inline-flex;align-items:center;padding:.25rem .62rem;border-radius:999px;border:1px solid rgba(227,195,119,.45);background:rgba(227,195,119,.08);color:#f0e4c8;font-size:.83rem;font-weight:600;letter-spacing:.01em;line-height:1.55;white-space:nowrap}
 .hero-lead{font-size:1.09rem;color:#d3dde8;max-width:34em}
-.hero-fold{margin:0}
-.hero-fold>p.hero-lead{margin-top:.4rem;font-size:1.02rem;color:#c6d3e0}
-.hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
-.hero-meta{margin-top:1.6rem;font-size:.92rem;color:#a8bacd;display:flex;align-items:center;gap:.6rem}
-.hero-meta::before{content:"";width:24px;height:1px;background:var(--gold-soft);flex:none}
+.hero-sub{margin-top:1.1rem;font-size:.94rem;color:#b3c3d4;max-width:38em;line-height:1.7}
+.hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:.85rem;margin-top:1.7rem}
+.hero-direct{display:flex;flex-wrap:wrap;gap:.6rem}
+.hero-more{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;margin-top:1.2rem;font-size:.95rem}
+.hero-more a{color:var(--gold-soft);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(227,195,119,.45);padding-bottom:.1rem}
+.hero-more a:hover{color:#fff;border-bottom-color:#fff}
+.hero-more .sep{color:#7f93a8}
+.hero-meta{margin-top:1.4rem;font-size:.9rem;color:#a8bacd;display:flex;align-items:flex-start;gap:.6rem;line-height:1.65}
+.hero-meta::before{content:"";width:24px;height:1px;background:var(--gold-soft);flex:none;margin-top:.75em}
 .portrait{position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid rgba(227,195,119,.5);box-shadow:0 26px 60px rgba(0,0,0,.42)}
 .portrait img{display:block;width:100%;height:auto}
 .portrait figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.6rem 1.2rem 1rem;font-size:.92rem;color:#f0e7d6;
@@ -541,6 +559,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .stat{background:rgba(8,24,41,.6);padding:1.15rem 1.25rem}
 .stat b{display:block;font-family:var(--serif);font-size:1.6rem;color:var(--gold-soft);line-height:1.2}
 .stat span{display:block;margin-top:.2rem;font-size:.86rem;color:#bdcad8}
+.hero-space{height:2.4rem}
 
 /* ── buttons ── */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:54px;padding:.85rem 1.6rem;border-radius:999px;
@@ -551,10 +570,16 @@ ul,ol{margin:0;padding:0;list-style:none}
 .btn-ghost:hover{background:rgba(255,255,255,.1)}
 .btn-navy{background:var(--navy);color:#fff}
 .btn-navy:hover{background:var(--navy-soft)}
+.btn-cta{min-height:68px;padding:1.05rem 2.5rem;font-size:1.22rem;letter-spacing:-.01em;gap:.7rem;box-shadow:0 16px 34px rgba(188,141,43,.38)}
+.btn-cta .arr{font-size:1.25em;line-height:1;transition:transform .18s}
+.btn-cta:hover .arr{transform:translateX(4px)}
+.btn-direct{min-height:50px;padding:.55rem 1.15rem;font-size:.95rem;font-weight:600;border-color:rgba(247,242,231,.42);background:rgba(255,255,255,.05)}
+.btn-direct .ic{font-size:1.05em;line-height:1;opacity:.9}
+.btn-sm{min-height:46px;padding:.6rem 1.1rem;font-size:.94rem;width:100%}
 
 /* ── trust ── */
 .trust{background:#fff;border-bottom:1px solid var(--line)}
-.trust-inner{padding:2.1rem 0}
+.trust-inner{padding:1.9rem 0}
 .trust ul{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem 2rem}
 .trust li{display:flex;gap:.7rem;align-items:flex-start;font-size:.97rem;color:var(--ink-soft);line-height:1.55}
 .trust li::before{content:"";flex:none;width:16px;height:16px;margin-top:.36rem;border-radius:50%;
@@ -564,8 +589,76 @@ ul,ol{margin:0;padding:0;list-style:none}
 .trust li,.trust li b,.icard li,.icard li b,.icard li em{font-family:var(--sans)}
 .role-gov{font-family:var(--sans)}
 
+/* ── featured (대표 강좌 3) ── */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2.2rem;align-items:stretch}
+.feat{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.7rem 1.5rem 1.3rem;box-shadow:var(--shadow);overflow:hidden}
+.feat::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--c)}
+.feat-top{display:flex;align-items:center;gap:.5rem}
+.feat-area{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:700;letter-spacing:.05em;color:var(--c)}
+.feat-area::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.feat-no{margin-left:auto;font-family:var(--serif);font-size:1.45rem;font-weight:700;color:var(--c);opacity:.85;line-height:1}
+.feat h3{font-size:1.24rem;color:var(--navy);line-height:1.5;margin:.7rem 0 .55rem}
+.feat-line{font-size:.97rem;color:var(--ink-soft);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.feat-meta{display:flex;flex-wrap:wrap;gap:.45rem .9rem;margin-top:1rem}
+.feat-meta li{display:inline-flex;align-items:center;gap:.4rem;font-size:.84rem;color:var(--muted);line-height:1.45}
+.feat-meta li span{flex:none;font-weight:700;font-size:.7rem;letter-spacing:.06em;color:var(--c);border:1px solid currentColor;border-radius:4px;padding:0 .3rem;line-height:1.6}
+.feat-more{margin-top:auto;border-top:1px dashed var(--line)}
+.feat-more > summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:54px;margin-top:.9rem;cursor:pointer;list-style:none;font-size:.9rem;font-weight:600;color:var(--muted);line-height:1.4}
+.feat-more > summary::-webkit-details-marker{display:none}
+.feat-pill{flex:none;display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border-radius:999px;background:var(--gold-pale);border:1px solid rgba(185,138,44,.45);color:var(--navy);font-size:.86rem;font-weight:700;white-space:nowrap;transition:.15s}
+.feat-more > summary:hover .feat-pill{background:var(--navy);border-color:var(--navy);color:#fff}
+.feat-pill .fm-b{display:none}
+.feat-more[open] .fm-a{display:none}
+.feat-more[open] .fm-b{display:inline}
+.feat-pill .chev{display:inline-block;width:0;height:0;border-left:4.5px solid transparent;border-right:4.5px solid transparent;border-top:5.5px solid currentColor;transition:transform .2s}
+.feat-more[open] .chev{transform:rotate(180deg)}
+.feat-more[open] > summary{color:var(--gold)}
+.feat-body{padding:.2rem 0 .2rem;animation:foldIn .22s ease}
+.feat-body p{font-size:.95rem;color:var(--ink-soft);line-height:1.75}
+.feat-body .fd-sub{margin-top:1rem;font-size:.78rem;font-weight:700;letter-spacing:.08em;color:var(--gold)}
+.feat-body ul{margin-top:.3rem}
+.feat-body ul li{position:relative;padding:.3rem 0 .3rem .85rem;font-size:.9rem;color:var(--ink-soft);line-height:1.6}
+.feat-body ul li::before{content:"";position:absolute;left:0;top:.85em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.feat-body .btn{margin-top:1.1rem}
+.feat-topics{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.6rem}
+.feat-topics .ft-label{font-size:.85rem;font-weight:700;color:var(--gold);margin-right:.2rem}
+.topic-btn{display:inline-flex;align-items:center;min-height:42px;padding:.3rem .95rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);font-family:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:.15s}
+.topic-btn:hover{border-color:var(--gold);color:var(--navy);background:var(--gold-pale)}
+
+/* ── fold (PC·폰 공통 접기/펼치기) ── */
+.fold{margin-top:1.7rem;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px rgba(15,39,66,.05);overflow:hidden;transition:border-color .18s,box-shadow .18s}
+.fold:hover{border-color:#d6c8a9;box-shadow:0 10px 28px rgba(15,39,66,.08)}
+.fold > summary{display:flex;align-items:center;justify-content:space-between;gap:1.1rem;min-height:66px;padding:1.1rem 1.5rem;cursor:pointer;list-style:none;transition:background .15s}
+.fold > summary::-webkit-details-marker{display:none}
+.fold > summary:hover{background:#fcf9f2}
+.fold[open] > summary{background:#fcf9f2;border-bottom:1px solid var(--line)}
+.fold-head{display:flex;flex-direction:column;gap:.3rem;min-width:0;flex:1}
+.fold-title{font-family:var(--serif);font-size:1.18rem;font-weight:700;color:var(--navy);line-height:1.45}
+.fold-sub{font-size:.9rem;color:var(--muted);line-height:1.6}
+.fold-note{font-size:.95rem;color:var(--ink-soft);line-height:1.7;margin-bottom:1.1rem}
+.fold-toggle{flex:none;display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:.45rem 1.05rem;border-radius:999px;border:1.5px solid rgba(185,138,44,.55);background:var(--gold-pale);color:var(--navy);font-size:.95rem;font-weight:700;white-space:nowrap;transition:.18s}
+.fold > summary:hover .fold-toggle{background:var(--navy);border-color:var(--navy);color:#fff}
+.fold-toggle .chev{display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid currentColor;transition:transform .2s}
+.fold .ft-b{display:none}
+.fold[open] .ft-a{display:none}
+.fold[open] .ft-b{display:inline}
+.fold[open] .fold-toggle .chev{transform:rotate(180deg)}
+.fold[open] > summary .fold-toggle{background:var(--navy);border-color:var(--navy);color:#fff}
+.fold-body{padding:1.4rem 1.5rem 1.6rem;animation:foldIn .24s ease}
+@keyframes foldIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.fold--ebooks .fold-title{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.fold .ebooks-lead{margin-top:0}
+.fold .books{margin-top:0}
+.fold .cards3{margin-top:0}
+.fold .greeting{padding-top:1.3rem}
+
 /* ── news ── */
-.news{padding:3.6rem 0 3.2rem;background:var(--ivory);border-bottom:1px solid var(--line)}
+.fold--news{margin-top:.9rem;border-radius:14px;box-shadow:none;background:transparent}
+.fold--news > summary{min-height:56px;padding:.7rem 1.1rem}
+.fold--news .fold-title{font-family:var(--sans);font-size:1rem;font-weight:700}
+.fold--news .fold-body--news{padding:.2rem .1rem .4rem}
+.fold--news .news-list{border-top:1px solid var(--line)}
+.news{padding:3.4rem 0 3rem;background:var(--ivory);border-bottom:1px solid var(--line)}
 .news-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
 .news-head .sec-title{margin:.5rem 0 0;font-size:clamp(1.5rem,2.6vw,2rem)}
 .news-more{font-size:.92rem;font-weight:700;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(185,138,44,.35);padding-bottom:.15rem}
@@ -588,12 +681,10 @@ a.news-title:hover{color:var(--gold)}
 /* ── about ── */
 .greeting{display:grid;grid-template-columns:1fr;gap:1.3rem;max-width:76ch}
 .greeting p{font-size:1.06rem;color:var(--ink-soft)}
-#greetFold > p{margin-top:1.3rem}
-#greetFold > p:first-of-type{margin-top:0}
-#greetFold > .sign{margin-top:1.3rem}
 .greeting .sign{margin-top:.4rem;font-family:var(--serif);font-size:1.1rem;color:var(--navy)}
+#greetFold .sec-lead{max-width:76ch}
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem}
-.icard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.7rem 1.6rem;box-shadow:var(--shadow)}
+.icard{background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:1.7rem 1.6rem;box-shadow:var(--shadow)}
 .icard h3{font-size:1.22rem;color:var(--navy);display:flex;align-items:center;gap:.6rem;margin-bottom:1.1rem}
 .icard h3 span{font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;border:1px solid var(--gold-pale);background:var(--gold-pale);padding:.2rem .5rem;border-radius:4px}
 .icard li{padding:.72rem 0;border-top:1px dashed var(--line);font-size:.98rem;color:var(--ink-soft);line-height:1.6}
@@ -602,7 +693,7 @@ a.news-title:hover{color:var(--gold)}
 .icard li em,.icard li span{display:block;margin-top:.2rem;font-style:normal;color:var(--muted);font-size:.86rem;line-height:1.55}
 
 /* ── lectures ── */
-.lec-tools{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin:2.2rem 0 1.3rem}
+.lec-tools{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin:0 0 1.1rem}
 .search{position:relative;flex:0 1 620px;max-width:620px;min-width:0}
 .search svg{position:absolute;left:1rem;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2}
 .search input{width:100%;min-height:56px;padding:.8rem 1rem .8rem 3rem;border:1.5px solid var(--line);border-radius:12px;background:#fff;
@@ -615,10 +706,10 @@ a.news-title:hover{color:var(--gold)}
 .chip .n{font-size:.8rem;font-weight:700;color:var(--muted);padding-left:.55rem;border-left:1px solid rgba(26,35,51,.16);line-height:1.05}
 .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .chip[aria-pressed="true"] .n{color:var(--gold-soft);border-left-color:rgba(227,195,119,.45)}
-.lec-note{display:flex;align-items:center;gap:.7rem;font-size:.95rem;color:var(--muted);margin:.2rem 0 1.6rem;min-height:28px}
+.lec-note{display:flex;align-items:center;gap:.7rem;font-size:.95rem;color:var(--muted);margin:.9rem 0 1.2rem;min-height:28px}
 .lec-note b{color:var(--navy);font-weight:700}
 .lec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.15rem}
-.lec{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.25rem 1.35rem 1.2rem 1.5rem;box-shadow:0 2px 10px rgba(15,39,66,.045);transition:.16s}
+.lec{position:relative;background:var(--ivory);border:1px solid var(--line);border-radius:14px;padding:1.25rem 1.35rem 1.2rem 1.5rem;box-shadow:0 2px 10px rgba(15,39,66,.045);transition:.16s}
 .lec:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:#d9cdb4}
 .lec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c);border-radius:14px 0 0 14px}
 .lec .no{font-size:.76rem;font-weight:700;letter-spacing:.1em;color:var(--c)}
@@ -627,12 +718,12 @@ a.news-title:hover{color:var(--gold)}
 .lec .target{display:flex;gap:.5rem;align-items:flex-start;margin-top:.95rem;font-size:.85rem;color:var(--muted);line-height:1.55}
 .lec .target .tg{flex:none;font-weight:700;font-size:.72rem;letter-spacing:.08em;color:var(--c);border:1px solid currentColor;border-radius:4px;padding:0 .3rem;line-height:1.6;opacity:.9}
 .empty{grid-column:1/-1;text-align:center;padding:3.5rem 1rem;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px}
-.lec-foot{margin-top:2rem;padding:1.3rem 1.5rem;background:var(--ivory-2);border-radius:14px;font-size:.98rem;color:var(--ink-soft)}
-.lec-topics{margin:1rem 0 1.5rem;font-size:.92rem;color:var(--muted);line-height:1.95;letter-spacing:.005em;max-width:74ch}
+.lec-foot{margin-top:1.6rem;padding:1.2rem 1.4rem;background:var(--ivory-2);border-radius:14px;font-size:.95rem;color:var(--ink-soft)}
+.lec-topics{margin:.9rem 0 1.4rem;font-size:.92rem;color:var(--muted);line-height:1.95;letter-spacing:.005em;max-width:74ch}
 .lec-topics b{color:var(--gold);font-weight:700;margin-right:.4rem}
 
 /* ── books ── */
-.books{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2.6rem}
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:0}
 .book{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.5rem 1.4rem 1.4rem;box-shadow:0 3px 14px rgba(15,39,66,.05);text-decoration:none;color:inherit;transition:.18s}
 .book:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(15,39,66,.12);border-color:#d9cdb4}
 .book:focus-visible{border-color:var(--gold)}
@@ -650,10 +741,7 @@ a.news-title:hover{color:var(--gold)}
 .book:hover .go{color:var(--navy)}
 
 /* ── ebooks (크몽) ── */
-.ebooks{margin-top:2.4rem;padding:1.8rem 1.6rem 1.5rem;background:var(--ivory-2);border:1px solid var(--line);border-radius:18px}
-.ebooks-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem}
-.ebooks-title{font-family:var(--serif);font-size:clamp(1.22rem,2.4vw,1.55rem);color:var(--navy);line-height:1.4}
-.ebooks-lead{margin-top:.5rem;font-size:.98rem;color:var(--ink-soft);line-height:1.7;max-width:66ch}
+.ebooks-lead{margin-top:0;font-size:.98rem;color:var(--ink-soft);line-height:1.7;max-width:66ch}
 .ebooks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.4rem}
 .ebook{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.15rem 1.05rem;box-shadow:0 3px 14px rgba(15,39,66,.05);text-decoration:none;color:inherit;transition:.18s}
 .ebook:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(15,39,66,.12);border-color:#d9cdb4}
@@ -664,7 +752,7 @@ a.news-title:hover{color:var(--gold)}
 .ebook .e-sub{font-size:.88rem;color:var(--muted);line-height:1.6;margin-top:.35rem}
 .ebook .e-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:.15rem .45rem;margin:.7rem 0 .9rem}
 .ebook .e-price b{font-size:1.16rem;color:var(--navy);font-weight:800}
-.ebook .e-sale{font-size:.76rem;font-weight:700;color:var(--gold-ink);border:1px solid rgba(185,138,44,.45);border-radius:999px;padding:.05rem .5rem;white-space:nowrap}
+.e-sale{font-size:.76rem;font-weight:700;color:var(--gold-ink);border:1px solid rgba(185,138,44,.45);border-radius:999px;padding:.05rem .5rem;white-space:nowrap}
 .ebook .e-go{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:auto;padding-top:.8rem;font-size:.86rem;font-weight:700;color:var(--gold);border-top:1px dashed var(--line)}
 .ebook .e-go::after{content:"↗";font-size:.95rem}
 .ebook:hover .e-go{color:var(--navy)}
@@ -682,21 +770,22 @@ a.news-title:hover{color:var(--gold)}
 .fund .btn{margin-top:1.6rem}
 
 /* ── faq ── */
-.faq-list{margin-top:2rem;border-top:1px solid var(--line)}
+.faq-list{margin-top:1.8rem;border-top:1px solid var(--line)}
 .faq-item{border-bottom:1px solid var(--line)}
-.faq-item summary{display:flex;align-items:flex-start;gap:.8rem;padding:1.15rem .2rem;cursor:pointer;list-style:none;
+.faq-item summary{display:flex;align-items:center;gap:.8rem;padding:1.05rem .2rem;cursor:pointer;list-style:none;
   font-size:1.02rem;font-weight:700;color:var(--navy);line-height:1.55}
 .faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary::before{content:"";flex:none;width:18px;height:18px;margin-top:.28rem;border-radius:50%;
+.faq-item summary::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;
   background:var(--gold-pale);border:1px solid rgba(185,138,44,.4)}
-.faq-item summary::after{content:"+";margin-left:auto;flex:none;color:var(--gold);font-weight:700;font-size:1.2rem;line-height:1}
-.faq-item[open] summary::after{content:"–"}
-.faq-item p{padding:0 .2rem 1.3rem 2.6rem;color:var(--ink-soft);font-size:.98rem;line-height:1.8;max-width:78ch}
+.faq-item summary::after{content:"자세히 보기 ▾";margin-left:auto;flex:none;display:inline-flex;align-items:center;padding:.28rem .75rem;border-radius:999px;border:1px solid rgba(185,138,44,.45);background:var(--gold-pale);color:var(--navy);font-family:var(--sans);font-size:.76rem;font-weight:700;white-space:nowrap;letter-spacing:0}
+.faq-item[open] summary::after{content:"접기 ▴";background:var(--navy);border-color:var(--navy);color:#fff}
+.faq-item summary:hover::after{filter:brightness(.97)}
+.faq-item p{padding:0 .2rem 1.3rem 2.6rem;color:var(--ink-soft);font-size:.98rem;line-height:1.8;max-width:78ch;animation:foldIn .2s ease}
 .faq-item[open] summary{color:var(--gold)}
 
 /* ── channels ── */
-.chans{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;margin-top:2.6rem}
-.chan{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.7rem 1.6rem;box-shadow:var(--shadow);transition:.16s}
+.chans{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;margin-top:0}
+.chan{display:block;text-decoration:none;background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:1.7rem 1.6rem;box-shadow:var(--shadow);transition:.16s}
 .chan:hover{transform:translateY(-3px);border-color:#d6c8a9}
 .chan .ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:1.05rem;color:#fff;background:var(--navy);margin-bottom:1rem}
 .chan .ico.yt{background:#b32b32}
@@ -719,7 +808,9 @@ a.news-title:hover{color:var(--gold)}
 .contact-card dd a{text-decoration:none;border-bottom:1px solid rgba(227,195,119,.5)}
 .contact-card dd+dd{margin-top:.5rem}
 .contact-card .mail-tag{display:inline-block;margin-left:.4rem;padding:.08rem .5rem;border-radius:999px;background:rgba(227,195,119,.16);border:1px solid rgba(227,195,119,.45);color:var(--gold-soft);font-size:.68rem;font-weight:700;letter-spacing:.06em;vertical-align:middle}
-.contact-card .btn{width:100%;margin-top:1.4rem}
+.contact-card .btn{width:100%;margin-top:1rem}
+.contact-card .btn:first-of-type{margin-top:1.4rem}
+.contact-card .btn+.btn{margin-top:.7rem}
 .contact-note{margin-top:1rem;font-size:.88rem;color:#9fb0c2}
 
 /* ── footer ── */
@@ -739,9 +830,11 @@ a.news-title:hover{color:var(--gold)}
 
 @media (max-width:1140px){
   .chans{grid-template-columns:repeat(2,1fr)}
+  .feat-grid{grid-template-columns:repeat(3,1fr);gap:1rem}
 }
 @media (max-width:1000px){
-  .hero-inner{grid-template-columns:1fr;gap:2.4rem;padding:3.2rem 0 2.8rem}
+  .hero-inner{grid-template-columns:1fr;gap:2.2rem;padding:2.8rem 0 2.6rem}
+  .hero-actions{align-items:flex-start}
   .portrait{max-width:330px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .cards3,.books,.chans{grid-template-columns:repeat(2,1fr)}
@@ -750,17 +843,34 @@ a.news-title:hover{color:var(--gold)}
   .fund{grid-template-columns:190px 1fr;gap:1.8rem;padding:2rem}
   .contact-grid{grid-template-columns:1fr;gap:2rem}
   .search{flex:1 1 auto;max-width:none}
+  .feat-grid{grid-template-columns:1fr}
+  .feat{padding:1.5rem 1.3rem 1.15rem}
 }
 @media (max-width:820px){
+  :root{--headH:64px;--quickH:48px}
   body{font-size:17px}
+  .head-inner{min-height:var(--headH)}
   .gnb{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;
     background:#0b2036;border-bottom:1px solid rgba(227,195,119,.3);padding:.6rem 1.2rem 1.2rem;display:none}
   .gnb.open{display:flex}
   .gnb a{padding:.9rem .4rem;border-bottom:1px solid rgba(255,255,255,.07);font-size:1rem}
   .gnb .nav-cta{margin:.8rem 0 0;justify-content:center}
   .menu-btn{display:inline-flex}
-  .sec{padding:3.6rem 0}
+  .sec{padding:3.2rem 0}
   .wrap{padding:0 1.2rem}
+  .qb-label{display:none}
+  .quickbar .qb-l{display:none}
+  .quickbar .qb-s{display:inline}
+  .quickbar a{padding:.3rem .72rem;font-size:.9rem}
+  .quickbar-in{gap:.2rem}
+  .fold > summary{padding:1rem 1.1rem;gap:.7rem}
+  .fold-body{padding:1.1rem 1.05rem 1.25rem}
+  .fold-title{font-size:1.06rem}
+  .fold-sub{font-size:.84rem}
+  .fold-toggle{padding:.4rem .72rem;font-size:.84rem;min-height:44px}
+  .fold--ebooks .fold-title{font-size:1rem}
+  .cards3{gap:1rem}
+  .icard{padding:1.3rem 1.1rem}
 }
 @media (max-width:620px){
   .brand-mark{width:37px;height:37px}
@@ -768,62 +878,41 @@ a.news-title:hover{color:var(--gold)}
   .news-date{display:none}
   .news-badge{min-width:0}
   .cards3,.books,.chans{grid-template-columns:1fr}
-  .ebooks{padding:1.2rem 1rem 1.1rem}
   .ebooks-grid{grid-template-columns:1fr;gap:.8rem}
   .trust ul{grid-template-columns:1fr}
   .lec-grid{grid-template-columns:1fr}
   .fund{grid-template-columns:1fr;padding:1.6rem;gap:1.4rem}
   .fund img{max-width:220px}
   .stat b{font-size:1.35rem}
-  .hero h1{font-size:2.05rem}
+  .hero-inner{padding:1.7rem 1.2rem 2rem;gap:1.8rem}
+  .hero h1{font-size:2.05rem;margin:.9rem 0 1rem}
+  .hero-lead{font-size:1.02rem}
+  .hero-sub{display:none}
+  .hero-space{height:1.2rem}
+  .btn-cta{width:100%;min-height:64px;padding:.95rem 1.2rem;font-size:1.14rem}
+  .hero-actions{width:100%;gap:.7rem;margin-top:1.4rem}
+  .hero-direct{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:.55rem}
+  .btn-direct{min-height:48px;padding:.45rem .5rem;font-size:.88rem;white-space:nowrap}
+  .hero-meta{font-size:.86rem}
   .brand-txt strong{font-size:1rem}
   .brand-txt span{font-size:.6rem}
-  .portrait{max-width:100%}
-  .contact-card{padding:1.5rem}
-}
-/* ── 모바일 아코디언(details/summary) ── */
-.m-fold{min-width:0}
-.m-fold > summary{display:none}
-.m-fold > summary::-webkit-details-marker{display:none}
-.m-fold > summary .m-ic{display:none}
-.m-hint{display:none}
-.m-only{display:none}
-@media (max-width:768px){
-  .m-only{display:block}
-  .m-hide{display:none}
-  .m-hint{display:block;margin:.35rem 0 .2rem;font-size:.86rem;line-height:1.65;color:var(--muted)}
-  details.m-fold{margin-top:.15rem;border-top:1px solid var(--line)}
-  details.m-fold > summary{display:flex;align-items:center;justify-content:space-between;gap:.9rem;
-    min-height:54px;padding:.9rem .15rem;cursor:pointer;list-style:none;
-    font-family:var(--sans);font-size:1rem;font-weight:700;color:var(--navy);line-height:1.45}
-  details.m-fold > summary::-webkit-details-marker{display:none}
-  details.m-fold > summary .m-ic{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;
-    background:var(--gold-pale);border:1px solid rgba(185,138,44,.4);color:var(--gold);font-size:.6rem;transition:.2s}
-  details.m-fold > summary .m-ic::before{content:"▼"}
-  details.m-fold[open] > summary .m-ic::before{content:"▲"}
-  details.m-fold[open] > summary{color:var(--gold)}
-  details.m-fold[open] > summary .m-ic{background:var(--navy);border-color:var(--navy);color:var(--gold-soft)}
-  details.m-fold .cards3{margin-top:1.4rem}
-  details.m-fold .books{margin-top:1.4rem}
-  details.m-fold .chans{margin-top:1.4rem}
-  #greetFold{margin-top:.3rem}
-  .sec-lead.m-only{margin-top:.2rem;margin-bottom:.1rem;font-size:1rem;color:var(--ink-soft)}
-  details.m-fold.hero-fold{margin-top:.75rem;border-top:1px solid rgba(227,195,119,.3)}
-  details.m-fold.hero-fold>summary{color:#d3dde8;font-size:.95rem;font-weight:600}
-  details.m-fold.hero-fold>summary .m-ic{background:rgba(227,195,119,.16);border-color:rgba(227,195,119,.42);color:var(--gold-soft)}
-  details.m-fold.hero-fold>summary .m-ic::before{content:"▼"}
-  details.m-fold.hero-fold[open]>summary .m-ic::before{content:"▲"}
-  details.m-fold.hero-fold[open]>summary{color:var(--gold-soft)}
-  details.m-fold.hero-fold[open]>summary .m-ic{background:var(--gold-soft);border-color:var(--gold-soft);color:var(--navy)}
-  details.m-fold.hero-fold>p.hero-lead{margin-top:.5rem;font-size:.98rem;line-height:1.7}
-  #lecFold .lec-grid{margin-top:1rem}
-  #lecFold .lec-foot{margin-top:1.4rem}
-}
-@media (max-width:620px){
-  .sec{padding:2.4rem 0}
   .portrait{max-width:290px;margin:0 auto}
-  .portrait figcaption{padding:2rem 1rem .9rem}
-  .portrait figcaption b{font-size:1.02rem}
+  .contact-card{padding:1.5rem}
+  .sec{padding:2.2rem 0}
+  .feat{padding:1.35rem 1.1rem 1rem}
+  .feat h3{font-size:1.1rem;margin:.55rem 0 .45rem}
+  .feat-line{-webkit-line-clamp:2;font-size:.93rem}
+  .feat-meta{gap:.3rem .7rem;margin-top:.8rem}
+  .feat-more > summary{min-height:50px;margin-top:.6rem}
+  .fold > summary{align-items:flex-start;flex-wrap:wrap}
+  .fold-toggle{margin-left:auto}
+  .fold-sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .faq-item summary{font-size:.96rem;gap:.55rem;align-items:flex-start;padding:.85rem .2rem}
+  .faq-item summary::after{margin-top:.1rem}
+  .faq-item p{padding-left:2.1rem}
+  .fund img{max-width:170px}
+  .news{padding:2.4rem 0 2.2rem}
+  .ebooks-lead{font-size:.93rem}
   .book{flex-direction:row;gap:1rem;padding:1.15rem 1.05rem;align-items:flex-start}
   .book .cover{width:104px;max-width:104px;flex:none;margin:0}
   .book h3{font-size:1.02rem}
@@ -880,11 +969,23 @@ a.news-title:hover{color:var(--gold)}
   </div>
 </header>
 
+<!-- QUICK JUMP BAR — PC·폰 공통 상단 빠른 이동 -->
+<nav class="quickbar" id="quickbar" aria-label="페이지 빠른 이동">
+  <div class="wrap quickbar-in">
+    <span class="qb-label">바로가기</span>
+    <a href="#featured" data-spy="featured"><span class="qb-l">대표 강좌</span><span class="qb-s">대표 강좌</span></a>
+    <a href="#lectures" data-spy="lectures"><span class="qb-l">74강 전체</span><span class="qb-s">74강</span></a>
+    <a href="#books" data-spy="books"><span class="qb-l">저서·전자책</span><span class="qb-s">저서·전자책</span></a>
+    <a href="#about" data-spy="about"><span class="qb-l">경력·자격</span><span class="qb-s">경력</span></a>
+    <a href="#contact" data-spy="contact" class="qb-cta">문의</a>
+  </div>
+</nav>
+
 <main id="main">
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="wrap hero-inner">
-      <div>
+      <div class="hero-copy">
         <div class="hero-tags">
           <span class="eyebrow">Richwell Senior Institute</span>
           <span class="brand-badge">100세인생주치의</span>
@@ -894,14 +995,15 @@ a.news-title:hover{color:var(--gold)}
           <li>노후행복</li><li>은퇴설계</li><li>국민연금</li><li>산재보상</li><li>시니어 AI</li><li>생활법률</li><li>면접·평가위원</li>
         </ul>
         <p class="hero-lead">돈과 건강, 관계와 여가, 그리고 일. <b>노후행복</b> 강의와 <b>은퇴설계</b>의 다섯 가지 물음에 <b>8대 영역 74개 강좌</b>로 답합니다.</p>
-        <details class="m-fold hero-fold" id="heroFold" open>
-          <summary>분야 · 약력 더 보기<span class="m-ic" aria-hidden="true"></span></summary>
-          <p class="hero-lead">국민연금 수령액 늘리기부터 평생월급 설계, 산업재해·산재보상, 상속·증여 생활법률, 시니어 AI 강사 교육까지 — 일본 법학박사 · 사회복지사 1급 · 국민연금공단 노후준비 전문강사, 근로복지공단 35년의 경험을 한자리에 모았습니다.</p>
-        </details>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="#lectures">강의 74강 보기</a>
-          <a class="btn btn-ghost" href="#contact">강의 문의하기</a>
+          <a class="btn btn-gold btn-cta" href="#contact">강의·자문 문의하기 <span class="arr" aria-hidden="true">→</span></a>
+          <div class="hero-direct">
+            <a class="btn btn-ghost btn-direct" href="tel:0507-1373-8138" aria-label="전화 상담 0507-1373-8138"><span class="ic" aria-hidden="true">☎</span>0507-1373-8138</a>
+            <a class="btn btn-ghost btn-direct" href="mailto:ccbkjs@hanmail.net?subject=%5B%EB%A6%AC%EC%B9%98%EC%9B%B0%EC%8B%9C%EB%8B%88%EC%96%B4%EC%97%B0%EA%B5%AC%EC%86%8C%5D%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98"><span class="ic" aria-hidden="true">✉</span>이메일 문의</a>
+          </div>
         </div>
+        <p class="hero-more"><a href="#featured">대표 강좌 3개 먼저 보기 ↓</a><span class="sep" aria-hidden="true">·</span><a href="#lectures">74강 전체 보기</a></p>
+        <p class="hero-sub">국민연금 수령액 늘리기부터 평생월급 설계, 산업재해·산재보상, 상속·증여 생활법률, 시니어 AI 강사 교육까지 — 일본 법학박사 · 사회복지사 1급 · 국민연금공단 노후준비 전문강사, 근로복지공단 35년의 경험을 한자리에 모았습니다.</p>
         <p class="hero-meta">시니어 AI 강사 · 시니어 디지털 교육 · NCS 확인강사 7개 직종<br>공공기관 면접위원·평가위원</p>
       </div>
       <figure class="portrait">
@@ -917,68 +1019,9 @@ a.news-title:hover{color:var(--gold)}
         <div class="stat"><b>7개 직종</b><span>고용24 NCS 확인강사 승인</span></div>
       </div>
     </div>
-    <div style="height:2.6rem"></div>
+    <div class="hero-space" aria-hidden="true"></div>
   </section>
 
-  <!-- NEWS — 새 소식·공지 : <li class="news-item"> 한 줄을 통째로 복사해 새 소식을 올리고, 지난 항목은 지우면 됩니다 -->
-  <section class="news" id="news" aria-label="새 소식과 공지">
-    <div class="wrap">
-      <div class="news-head">
-        <div>
-          <span class="eyebrow">Notice</span>
-          <h2 class="sec-title">새 소식 · 공지</h2>
-        </div>
-        <a class="news-more" href="#contact">출강·강의 문의 바로가기 →</a>
-      </div>
-      <ul class="news-list">
-        <li class="news-item has-photo">
-          <span class="news-badge">활동 소식</span>
-          <div class="news-body">
-            <span class="news-thumb"><img src="images/gwanak_policy_20261222.jpg" alt="관악구 정책자문단 보건복지분과 위원장 최창보 명패" width="132" height="88" loading="lazy" decoding="async"></span>
-            <div>
-              <p class="news-title">관악구 정책자문단 전체회의 참석</p>
-              <p class="news-meta">관악구 보건복지분과 정책자문단 위원장으로 관악구청 대강당(8층)에서 열린 2026년 정책자문단 전체회의에 참석했습니다.</p>
-            </div>
-          </div>
-          <span class="news-date">2026. 12. 22.</span>
-        </li>
-        <li class="news-item">
-          <span class="news-badge is-live">펀딩 진행 중</span>
-          <div>
-            <a class="news-title" href="https://tumblbug.com/redasterisk" target="_blank" rel="noopener">전자책 『인생 속도의 재조립 (붉은 별표)』 텀블벅 펀딩 진행 중 (12월 20일까지 제2시집 특별 증정)</a>
-            <p class="news-meta">12,000원 [입문] 전자책 단품 새로 오픈 · 2026년 12월 20일(일)까지 후원자 전원에게 미발표 제2시집 《나이 들어도 아침이 기다려지는 사람이 있다》(106쪽 PDF) 추가 증정 · 2027년 1월 10일 마감 <a href="https://tumblbug.com/redasterisk" target="_blank" rel="noopener">펀딩 참여하기</a></p>
-          </div>
-          <span class="news-date">2026. 12. 17.</span>
-        </li>
-        <li class="news-item">
-          <span class="news-badge">펀딩 오픈</span>
-          <div>
-            <a class="news-title" href="https://tumblbug.com/redasterisk" target="_blank" rel="noopener">신간 『여기서 다시 생각해 보시오, 붉은 별표!』 텀블벅 펀딩 오픈</a>
-            <p class="news-meta">2026. 12. 10. ~ 2027. 1. 10. · <a href="https://tumblbug.com/redasterisk" target="_blank" rel="noopener">리워드 보기</a></p>
-          </div>
-          <span class="news-date">2026. 12. 10.</span>
-        </li>
-        <li class="news-item">
-          <span class="news-badge">출강 안내</span>
-          <div>
-            <a class="news-title" href="#contact">2027년 노후행복·은퇴설계·시니어 AI 8대 영역 74강 · 신년 인문학 특강 『인생 연주법』 출강 문의 접수</a>
-            <p class="news-meta">기관 일정과 대상·인원을 알려 주시면 맞춤 강좌를 제안해 드립니다. <a href="#contact">문의처 바로 연결</a></p>
-          </div>
-          <span class="news-date">상시 접수</span>
-        </li>
-        <li class="news-item">
-          <span class="news-badge">활동 소식</span>
-          <div>
-            <p class="news-title">고용24 NCS 확인강사 총 7개 직종 승인 완료</p>
-            <p class="news-meta">인사·조직 · 총무 · 일반사무 · 법무 · 사회복지서비스 · 의료기술지원 · 보건지원</p>
-          </div>
-          <span class="news-date">2026. 12.</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- TRUST -->
   <section class="trust" aria-label="주요 이력과 위촉">
     <div class="wrap trust-inner">
       <ul>
@@ -992,100 +1035,163 @@ a.news-title:hover{color:var(--gold)}
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="sec" id="about">
+  <!-- FEATURED — 대표 강좌 3개 -->
+  <section class="sec sec--paper" id="featured">
     <div class="wrap">
-      <span class="eyebrow">About</span>
-      <h2 class="sec-title">연구소 소개</h2>
-      <p class="sec-lead m-only">노후행복 설계 강의와 은퇴설계 자문을 하는 실전 연구소입니다.</p>
-      <details class="m-fold" id="greetFold" open>
-        <summary>연구소 소개 · 인사말 펼치기<span class="m-ic" aria-hidden="true"></span></summary>
+      <span class="eyebrow">Featured Lectures</span>
+      <h2 class="sec-title">기관 담당자가 가장 많이 찾는 대표 강좌 3</h2>
+      <p class="sec-lead">가장 많이 부르는 세 강좌입니다. ‘자세히 보기’를 누르면 설명과 같은 영역 강좌가 열리고, 74개 전체는 아래 ‘74강’에서 보실 수 있습니다.</p>
+      <div class="feat-grid">
 
-      <p class="sec-lead">리치웰시니어연구소는 노후행복 설계 강의와 노후설계·은퇴설계 자문을 하는 작은 연구소입니다. ‘인생 2막, 제2막 인생을 어떻게 살 것인가’라는 질문에 강의와 연구로 답하고, 후반전 인생의 제도와 숫자를 생활의 말로 바꾸어 오늘 집에 돌아가서 할 수 있는 일 한 가지를 남기는 것을 원칙으로 합니다.</p>
+        <article class="feat" style="--c:#2f6f8f">
+          <div class="feat-top">
+            <span class="feat-area">② 국민연금</span>
+            <span class="feat-no" aria-hidden="true">②-1</span>
+          </div>
+          <h3>국민연금, 언제 받는 것이 유리한가 — 연기·조기수령 손익 비교</h3>
+          <p class="feat-line">조기·정상·연기 수령의 손익분기 나이를 본인 소득과 가족 상황에 대입해 비교한다.</p>
+          <ul class="feat-meta">
+            <li><span>대상</span>60대(1960년대생)</li>
+            <li><span>시간</span>기관 일정에 맞춰 조정</li>
+          </ul>
+          <details class="feat-more">
+            <summary>
+              <span>강좌 소개 · 같은 영역 강좌</span>
+              <span class="feat-pill"><span class="fm-a">자세히 보기</span><span class="fm-b">접기</span><i class="chev" aria-hidden="true"></i></span>
+            </summary>
+            <div class="feat-body">
+              <p>조기·정상·연기 수령의 손익분기 나이를 본인 소득과 가족 상황에 대입해 비교합니다. 국민연금 수령액 늘리기의 출발점이 되는 강의입니다.</p>
+              <p class="fd-sub">같은 ② 국민연금 영역의 강좌</p>
+              <ul>
+                <li>②-2 빠진 가입기간 되살리기 — 추납·반납·임의가입으로 연금 더 받기</li>
+                <li>②-3 부부가 함께 받는 연금 — 유족연금·기초연금 계산법</li>
+              </ul>
+              <a class="btn btn-navy btn-sm" href="#contact">이 강좌로 문의하기 →</a>
+            </div>
+          </details>
+        </article>
 
-      <div class="greeting" style="margin-top:2.4rem">
-        <p>안녕하십니까. 리치웰시니어연구소 대표, 일본 규슈대학 법학박사 최창보입니다.</p>
-        <p>저는 1982년 근로복지공단에 들어가 35년을 일했습니다. 인천산재병원 행정부원장과 춘천·서울동부·유성지사장, 산재심사실 심사장을 지나며 산재보험과 복지행정의 현장을 두루 거쳤습니다. 마흔다섯 살에 일본 규슈대학으로 유학해 「산재보상과 민사배상의 조정」으로 법학 박사 학위를 받은 것도 그 시절입니다.</p>
-        <p>정년 후에는 국민연금공단 노후준비 전문강사로 112회가 넘는 강의를 했습니다. 강의실에서 60대와 70대, 80대 어르신들이 가장 많이 하시는 말은 “이걸 이제 알았어”입니다. 그래서 연구소의 강의는 어렵지 않게 하려 합니다. 연금 계산도, 상속세도, 치매 예방도 — 오늘 저녁 식탁에서 가족과 이야기할 수 있는 말로 풀어 드립니다.</p>
-        <p>재무·건강·여가·관계·일자리, 그리고 생활법률까지 8대 영역 74개 강좌를 준비했습니다. 기관의 일정과 수강생의 형편에 맞추어 골라 드리겠습니다.</p>
-        <p class="sign">리치웰시니어연구소 대표 최창보</p>
+        <article class="feat" style="--c:#4a7c59">
+          <div class="feat-top">
+            <span class="feat-area">③ 평생 월급</span>
+            <span class="feat-no" aria-hidden="true">③-1</span>
+          </div>
+          <h3>평생 월급 프로젝트 — 3층 연금으로 끊기지 않는 월급 만들기</h3>
+          <p class="feat-line">국민연금을 축으로 퇴직연금·개인연금·저축을 배치해 ‘끊기지 않는 월급’ 구조를 만든다. 가장 많이 불린 대표 재무 강의.</p>
+          <ul class="feat-meta">
+            <li><span>대상</span>50~60대 직장인·퇴직예정자</li>
+            <li><span>시간</span>기관 일정에 맞춰 조정</li>
+          </ul>
+          <details class="feat-more">
+            <summary>
+              <span>강좌 소개 · 같은 영역 강좌</span>
+              <span class="feat-pill"><span class="fm-a">자세히 보기</span><span class="fm-b">접기</span><i class="chev" aria-hidden="true"></i></span>
+            </summary>
+            <div class="feat-body">
+              <p>국민연금을 축으로 퇴직연금·개인연금·저축을 배치해 ‘끊기지 않는 월급’ 구조를 만듭니다. 가장 많이 불린 대표 재무 강의입니다.</p>
+              <p class="fd-sub">같은 ③ 평생 월급 영역의 강좌 (외 4강)</p>
+              <ul>
+                <li>③-2 내 돈은 언제까지 버티는가 — 금융자산 수명 계산</li>
+                <li>③-3 내 노후 재무 처방전 — 5가지 시나리오로 고르는 최적 조합</li>
+                <li>③-4 시니어 자산관리 — 예금·ETF·연금저축으로 지키는 노후 자산</li>
+              </ul>
+              <a class="btn btn-navy btn-sm" href="#contact">이 강좌로 문의하기 →</a>
+            </div>
+          </details>
+        </article>
+
+        <article class="feat" style="--c:#6b4f8a">
+          <div class="feat-top">
+            <span class="feat-area">⑦ 생활법률</span>
+            <span class="feat-no" aria-hidden="true">⑦-1</span>
+          </div>
+          <h3>증여 설계 — 10년 5천만 원의 기술</h3>
+          <p class="feat-line">성인 자녀에게 재산을 옮기는 시기·금액·방법과 증여세 신고, 신고하지 않았을 때의 위험.</p>
+          <ul class="feat-meta">
+            <li><span>대상</span>60~80대 부모</li>
+            <li><span>시간</span>기관 일정에 맞춰 조정</li>
+          </ul>
+          <details class="feat-more">
+            <summary>
+              <span>강좌 소개 · 같은 영역 강좌</span>
+              <span class="feat-pill"><span class="fm-a">자세히 보기</span><span class="fm-b">접기</span><i class="chev" aria-hidden="true"></i></span>
+            </summary>
+            <div class="feat-body">
+              <p>성인 자녀에게 재산을 옮기는 시기·금액·방법과 증여세 신고, 신고하지 않았을 때의 위험을 다룹니다. 증여와 함께 상속·유언까지 준비하시려면 같은 영역의 ⑦-2, ⑦-3 강좌를 이어 들으시면 좋습니다.</p>
+              <p class="fd-sub">같은 ⑦ 생활법률 영역의 강좌 (외 11강)</p>
+              <ul>
+                <li>⑦-2 상속 설계 — 다툼 없이 남기는 법</li>
+                <li>⑦-3 유언 설계 — 남기는 말의 힘</li>
+                <li>⑦-4 효도계약 — 부모 자산과 자녀의 역할을 글로 남기기</li>
+              </ul>
+              <a class="btn btn-navy btn-sm" href="#contact">이 강좌로 문의하기 →</a>
+            </div>
+          </details>
+        </article>
+
       </div>
-      </details>
-
-      <details class="m-fold" id="aboutFold" open>
-        <summary>학력 · 주요 경력 · 자격 펼쳐 보기<span class="m-ic" aria-hidden="true"></span></summary>
-        <div class="cards3">
-        <div class="icard">
-          <h3><span>Education</span>학력</h3>
-          <ul>
-            <li><strong>일본 규슈대학 대학원 법학박사</strong><span>2013. 3. · 「산재보상과 민사배상의 조정」</span></li>
-            <li><strong>일본 규슈대학 대학원 법학석사</strong><span>2006. 3. · 공법·사회법학 전공</span></li>
-            <li><strong>중앙대학교 사회개발대학원 행정학 석사</strong><span>1986. 2. · 사회복지학과</span></li>
-            <li><strong>충북대학교 사범대학 문학사</strong><span>1983. 2. · 국어교육과</span></li>
-          </ul>
-        </div>
-        <div class="icard">
-          <h3><span>Career</span>주요 경력</h3>
-          <ul>
-            <li><b>근로복지공단 35년</b>1982. 12. ~ 2017. 12.<em>인천산재병원 행정부원장 · 춘천·서울동부·유성지사장 · 산재심사실 심사장</em></li>
-            <li><b>국민연금공단 노후준비 민간 전문강사</b>2023. 8. ~ 현재</li>
-            <li><b>고려대학교 보건대학원 연구교수·외래교수</b>2016. 9. ~ 2023. 2.<em>사회보장법·산재보험법·보건의료법</em></li>
-            <li><b>리치웰시니어연구소 대표</b>2023. 1. ~ 현재</li>
-            <li><b>관악문화원 이사 · 리우복지재단 이사</b></li>
-            <li><strong>관악구 정책자문단 보건복지분과 위원장</strong></li>
-          </ul>
-        </div>
-        <div class="icard">
-          <h3><span>Credentials</span>자격·위촉</h3>
-          <ul>
-            <li><strong>국민연금공단 노후준비 민간 전문강사</strong><span>2023. 8. ~ 현재</span></li>
-            <li><b>고용24 NCS 확인강사 7개 직종 승인</b>인사·조직 · 총무 · 일반사무 · 법무 · 사회복지서비스 · 보건지원 · 의료기술지원<em>고용노동부·한국산업인력공단</em></li>
-            <li><b>사회복지사 1급</b>보건복지부 · 1986. 3.</li>
-            <li><b>노후설계지도사 1급</b>한국자격검정평가진흥원 · 2023. 3.</li>
-            <li><b>서울시50플러스재단 시니어 AI 전문강사</b></li>
-            <li><b>서울시평생교육진흥원 장애인 평생교육 전문강사</b></li>
-          </ul>
-        </div>
-        </div>
-      </details>
+      <div class="feat-topics" aria-label="다른 인기 주제로 74강 찾기">
+        <span class="ft-label">다른 인기 주제</span>
+        <button class="topic-btn" type="button" data-q="산재">산재보상</button>
+        <button class="topic-btn" type="button" data-q="챗GPT">시니어 AI·챗GPT</button>
+        <button class="topic-btn" type="button" data-q="치매">치매예방</button>
+        <button class="topic-btn" type="button" data-q="건강">건강</button>
+        <button class="topic-btn" type="button" data-q="일자리">일자리</button>
+        <button class="topic-btn" type="button" data-q="연금">연금</button>
+      </div>
     </div>
   </section>
 
   <!-- LECTURES -->
-  <section class="sec sec--paper" id="lectures">
+  <section class="sec" id="lectures">
     <div class="wrap">
       <span class="eyebrow">Lectures</span>
       <h2 class="sec-title">8대 영역 74개 강좌</h2>
-      <p class="sec-lead">기관 담당자가 고르기 쉽도록 8대 영역 74개 강좌로 정리했습니다. 아래 영역을 누르면 그 영역 강좌만 펼쳐지고, 강좌명·내용으로도 찾아보실 수 있습니다.</p>
+      <p class="sec-lead">기관 담당자가 고르기 쉽도록 8대 영역 74개 강좌로 정리했습니다. 아래 ‘자세히 보기’를 누르면 74개 전체 목록이 열리고, 영역 선택과 검색으로 원하는 강좌를 바로 찾을 수 있습니다.</p>
       <p class="lec-topics"><b>대표 주제</b> 은퇴설계 · 노후설계 · 국민연금 수령액 늘리기 · 평생월급 · 산업재해·산재보상 · 상속·증여 생활법률 · 시니어 AI 강사 · 시니어 디지털 교육 · 공공기관 면접위원·평가위원</p>
 
-      <div class="lec-tools">
-        <div class="search">
-          <label class="skip" for="q">강좌 검색</label>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
-          <input type="search" id="q" placeholder="강좌명·내용으로 검색 (예: 치매, 증여, 챗GPT, 일자리)">
+      <details class="fold" id="lecFold">
+        <summary class="fold-sum">
+          <span class="fold-head">
+            <span class="fold-title">74개 강좌 전체 목록 보기</span>
+            <span class="fold-sub">① 노후준비 기본 4 · ② 국민연금 3 · ③ 평생 월급 8 · ④ 건강·돌봄·치매 12 · ⑤ 여가·시니어 AI 17 · ⑥ 관계 6 · ⑦ 생활법률 14 · ⑧ 일자리 10</span>
+          </span>
+          <span class="fold-toggle" aria-hidden="true"><span class="ft-a">자세히 보기</span><span class="ft-b">접기</span><span class="chev"></span></span>
+        </summary>
+        <div class="fold-body">
+          <div class="lec-tools">
+            <div class="search">
+              <label class="skip" for="q">강좌 검색</label>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+              <input type="search" id="q" placeholder="강좌명·내용으로 검색 (예: 치매, 증여, 챗GPT, 일자리)">
+            </div>
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="강의 영역 선택"></div>
+          <p class="lec-note" id="count" aria-live="polite"></p>
+          <div class="lec-grid" id="grid"></div>
+          <p class="lec-foot">모든 강좌는 국민연금공단 노후준비 강의, 고려대학교 보건대학원 강의, 그리고 노후준비 교재를 바탕으로 한 현장 검증 교안으로 진행합니다. <b>강의 시간과 내용은 기관 일정·수강생 규모에 맞추어 조정합니다.</b></p>
         </div>
-      </div>
-      <div class="chips" id="chips" role="group" aria-label="강의 영역 선택"></div>
-      <p class="m-hint">영역을 누르면 그 영역 강좌만 펼쳐집니다. 같은 영역을 다시 누르면 접힙니다.</p>
-      <p class="lec-note" id="count" aria-live="polite"></p>
-      <details class="m-fold" id="lecFold" open>
-        <summary>개별 강좌 목록 펼치기<span class="m-ic" aria-hidden="true"></span></summary>
-      <div class="lec-grid" id="grid"></div>
-      <p class="lec-foot">모든 강좌는 국민연금공단 노후준비 강의, 고려대학교 보건대학원 강의, 그리고 노후준비 교재를 바탕으로 한 현장 검증 교안으로 진행합니다. <b>강의 시간과 내용은 기관 일정·수강생 규모에 맞추어 조정합니다.</b></p>
       </details>
     </div>
   </section>
 
   <!-- BOOKS -->
-  <section class="sec" id="books">
+  <section class="sec sec--paper" id="books">
     <div class="wrap">
       <span class="eyebrow">Books</span>
       <h2 class="sec-title">여섯 권의 책</h2>
       <p class="sec-lead">근로복지공단 35년, 일본 규슈대학 법학박사, 그리고 시인 — 최창보 법학박사의 기록입니다. 여섯 작품 모두 부크크 POD로 출간했습니다. 표지를 누르면 부크크에서 책 소개와 주문 페이지를 바로 보실 수 있습니다.</p>
-      <details class="m-fold" id="booksFold" open>
-        <summary>여섯 권 표지와 부크크 링크 보기<span class="m-ic" aria-hidden="true"></span></summary>
-        <div class="books">
+
+      <details class="fold" id="booksFold">
+        <summary class="fold-sum">
+          <span class="fold-head">
+            <span class="fold-title">여섯 권의 책 — 표지와 부크크 링크</span>
+            <span class="fold-sub">《자식 때문에 살았다》 · 《후반전의 속도》 · 《기적의 산재보상》 · 《인생의 함정과 기회》 · 《보건의료법의 세계》 · 《산재보상의 세계》</span>
+          </span>
+          <span class="fold-toggle" aria-hidden="true"><span class="ft-a">자세히 보기</span><span class="ft-b">접기</span><span class="chev"></span></span>
+        </summary>
+        <div class="fold-body">
+          <div class="books">
           <a class="book" href="https://bookk.co.kr/bookStore/6a4666cff6daa319164b6062" target="_blank" rel="noopener">
             <span class="cover"><img src="images/books/jasik-daemun-saratsda.jpg" alt="《자식 때문에 살았다》 부크크 표지" width="560" height="794" loading="lazy" decoding="async"></span>
             <div class="booktxt">
@@ -1141,16 +1247,20 @@ a.news-title:hover{color:var(--gold)}
             </div>
           </a>
         </div>
+        </div>
       </details>
 
-      <!-- 전자책 서재 (크몽) -->
-      <div class="ebooks" id="ebooks">
-        <div class="ebooks-head">
-          <span class="eyebrow">E-books</span>
-          <h3 class="ebooks-title">📚 전자책 서재 (크몽) 4권</h3>
-        </div>
-        <p class="ebooks-lead">산재보상 2권, 공공기관 면접·평가위원 2권을 크몽에서 전자책(PDF)으로 판매 중입니다. 연말연시 오픈 특가(~2027.1.15)이며, 카드를 누르면 크몽의 전자책 페이지가 새 창으로 열립니다.</p>
-        <div class="ebooks-grid">
+      <details class="fold fold--ebooks" id="ebooks">
+        <summary class="fold-sum">
+          <span class="fold-head">
+            <span class="fold-title">📚 전자책 서재 (크몽) 4권 <span class="e-sale">~1/15 특가</span></span>
+            <span class="fold-sub">《내 사고도 산재가 될까》 10,000원 · 《정규직이 아니어도 산재가 될까》 10,000원 · 《현직 면접관의 공기업 NCS 면접 합격 공식》 10,000원 · 《공공기관 평가면접위원 실전 가이드》 11,000원</span>
+          </span>
+          <span class="fold-toggle" aria-hidden="true"><span class="ft-a">자세히 보기</span><span class="ft-b">접기</span><span class="chev"></span></span>
+        </summary>
+        <div class="fold-body">
+          <p class="ebooks-lead">산재보상 2권, 공공기관 면접·평가위원 2권을 크몽에서 전자책(PDF)으로 판매 중입니다. 연말연시 오픈 특가(~2027.1.15)이며, 카드를 누르면 크몽의 전자책 페이지가 새 창으로 열립니다.</p>
+          <div class="ebooks-grid">
           <a class="ebook" href="https://kmong.com/gig/970769" target="_blank" rel="noopener">
             <span class="e-tag">산재보상</span>
             <h4>《내 사고도 산재가 될까》</h4>
@@ -1180,8 +1290,156 @@ a.news-title:hover{color:var(--gold)}
             <span class="e-go">크몽에서 보기</span>
           </a>
         </div>
-        <p class="ebooks-note">가격은 크몽에 등록된 판매가 기준입니다. 바로가기 모음 <a href="https://richwell.kr/link/">richwell.kr/link</a>에서도 같은 4권을 보실 수 있습니다.</p>
+          <p class="ebooks-note">가격은 크몽에 등록된 판매가 기준입니다. 바로가기 모음 <a href="https://richwell.kr/link/">richwell.kr/link</a>에서도 같은 4권을 보실 수 있습니다.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <span class="eyebrow">About</span>
+      <h2 class="sec-title">연구소 소개 · 경력과 자격</h2>
+      <p class="sec-lead">노후행복 설계 강의와 노후설계·은퇴설계 자문을 하는 실전 연구소입니다. 대표 인사말과 학력·주요 경력·자격을 아래에서 필요할 때 펼쳐 보십시오.</p>
+
+      <details class="fold" id="greetFold">
+        <summary class="fold-sum">
+          <span class="fold-head">
+            <span class="fold-title">연구소 소개 · 대표 인사말</span>
+            <span class="fold-sub">리치웰시니어연구소 대표 최창보 — 1982년 근로복지공단 입사, 35년 · 일본 규슈대학 법학박사</span>
+          </span>
+          <span class="fold-toggle" aria-hidden="true"><span class="ft-a">자세히 보기</span><span class="ft-b">접기</span><span class="chev"></span></span>
+        </summary>
+        <div class="fold-body">
+          <p class="sec-lead">리치웰시니어연구소는 노후행복 설계 강의와 노후설계·은퇴설계 자문을 하는 작은 연구소입니다. ‘인생 2막, 제2막 인생을 어떻게 살 것인가’라는 질문에 강의와 연구로 답하고, 후반전 인생의 제도와 숫자를 생활의 말로 바꾸어 오늘 집에 돌아가서 할 수 있는 일 한 가지를 남기는 것을 원칙으로 합니다.</p>
+          <div class="greeting" style="margin-top:2.4rem">
+        <p>안녕하십니까. 리치웰시니어연구소 대표, 일본 규슈대학 법학박사 최창보입니다.</p>
+        <p>저는 1982년 근로복지공단에 들어가 35년을 일했습니다. 인천산재병원 행정부원장과 춘천·서울동부·유성지사장, 산재심사실 심사장을 지나며 산재보험과 복지행정의 현장을 두루 거쳤습니다. 마흔다섯 살에 일본 규슈대학으로 유학해 「산재보상과 민사배상의 조정」으로 법학 박사 학위를 받은 것도 그 시절입니다.</p>
+        <p>정년 후에는 국민연금공단 노후준비 전문강사로 112회가 넘는 강의를 했습니다. 강의실에서 60대와 70대, 80대 어르신들이 가장 많이 하시는 말은 “이걸 이제 알았어”입니다. 그래서 연구소의 강의는 어렵지 않게 하려 합니다. 연금 계산도, 상속세도, 치매 예방도 — 오늘 저녁 식탁에서 가족과 이야기할 수 있는 말로 풀어 드립니다.</p>
+        <p>재무·건강·여가·관계·일자리, 그리고 생활법률까지 8대 영역 74개 강좌를 준비했습니다. 기관의 일정과 수강생의 형편에 맞추어 골라 드리겠습니다.</p>
+        <p class="sign">리치웰시니어연구소 대표 최창보</p>
       </div>
+        </div>
+      </details>
+
+      <details class="fold" id="aboutFold">
+        <summary class="fold-sum">
+          <span class="fold-head">
+            <span class="fold-title">학력 · 주요 경력 · 자격·위촉 전체 보기</span>
+            <span class="fold-sub">일본 규슈대학 법학박사 · 근로복지공단 35년 · 국민연금공단 노후준비 전문강사 · 고용24 NCS 확인강사 7개 직종</span>
+          </span>
+          <span class="fold-toggle" aria-hidden="true"><span class="ft-a">자세히 보기</span><span class="ft-b">접기</span><span class="chev"></span></span>
+        </summary>
+        <div class="fold-body">
+          <div class="cards3">
+        <div class="icard">
+          <h3><span>Education</span>학력</h3>
+          <ul>
+            <li><strong>일본 규슈대학 대학원 법학박사</strong><span>2013. 3. · 「산재보상과 민사배상의 조정」</span></li>
+            <li><strong>일본 규슈대학 대학원 법학석사</strong><span>2006. 3. · 공법·사회법학 전공</span></li>
+            <li><strong>중앙대학교 사회개발대학원 행정학 석사</strong><span>1986. 2. · 사회복지학과</span></li>
+            <li><strong>충북대학교 사범대학 문학사</strong><span>1983. 2. · 국어교육과</span></li>
+          </ul>
+        </div>
+        <div class="icard">
+          <h3><span>Career</span>주요 경력</h3>
+          <ul>
+            <li><b>근로복지공단 35년</b>1982. 12. ~ 2017. 12.<em>인천산재병원 행정부원장 · 춘천·서울동부·유성지사장 · 산재심사실 심사장</em></li>
+            <li><b>국민연금공단 노후준비 민간 전문강사</b>2023. 8. ~ 현재</li>
+            <li><b>고려대학교 보건대학원 연구교수·외래교수</b>2016. 9. ~ 2023. 2.<em>사회보장법·산재보험법·보건의료법</em></li>
+            <li><b>리치웰시니어연구소 대표</b>2023. 1. ~ 현재</li>
+            <li><b>관악문화원 이사 · 리우복지재단 이사</b></li>
+            <li><strong>관악구 정책자문단 보건복지분과 위원장</strong></li>
+          </ul>
+        </div>
+        <div class="icard">
+          <h3><span>Credentials</span>자격·위촉</h3>
+          <ul>
+            <li><strong>국민연금공단 노후준비 민간 전문강사</strong><span>2023. 8. ~ 현재</span></li>
+            <li><b>고용24 NCS 확인강사 7개 직종 승인</b>인사·조직 · 총무 · 일반사무 · 법무 · 사회복지서비스 · 보건지원 · 의료기술지원<em>고용노동부·한국산업인력공단</em></li>
+            <li><b>사회복지사 1급</b>보건복지부 · 1986. 3.</li>
+            <li><b>노후설계지도사 1급</b>한국자격검정평가진흥원 · 2023. 3.</li>
+            <li><b>서울시50플러스재단 시니어 AI 전문강사</b></li>
+            <li><b>서울시평생교육진흥원 장애인 평생교육 전문강사</b></li>
+          </ul>
+        </div>
+        </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- NEWS — 새 소식·공지 : <li class="news-item"> 한 줄을 통째로 복사해 새 소식을 올리고, 지난 항목은 지우면 됩니다 -->
+  <section class="news" id="news" aria-label="새 소식과 공지">
+    <div class="wrap">
+      <div class="news-head">
+        <div>
+          <span class="eyebrow">Notice</span>
+          <h2 class="sec-title">새 소식 · 공지</h2>
+        </div>
+        <a class="news-more" href="#contact">출강·강의 문의 바로가기 →</a>
+      </div>
+      <ul class="news-list">
+        <li class="news-item has-photo">
+          <span class="news-badge">활동 소식</span>
+          <div class="news-body">
+            <span class="news-thumb"><img src="images/gwanak_policy_20261222.jpg" alt="관악구 정책자문단 보건복지분과 위원장 최창보 명패" width="132" height="88" loading="lazy" decoding="async"></span>
+            <div>
+              <p class="news-title">관악구 정책자문단 전체회의 참석</p>
+              <p class="news-meta">관악구 보건복지분과 정책자문단 위원장으로 관악구청 대강당(8층)에서 열린 2026년 정책자문단 전체회의에 참석했습니다.</p>
+            </div>
+          </div>
+          <span class="news-date">2026. 12. 22.</span>
+        </li>
+        <li class="news-item">
+          <span class="news-badge is-live">펀딩 진행 중</span>
+          <div>
+            <a class="news-title" href="https://tumblbug.com/redasterisk" target="_blank" rel="noopener">전자책 『인생 속도의 재조립 (붉은 별표)』 텀블벅 펀딩 진행 중 (12월 20일까지 제2시집 특별 증정)</a>
+            <p class="news-meta">12,000원 [입문] 전자책 단품 새로 오픈 · 2026년 12월 20일(일)까지 후원자 전원에게 미발표 제2시집 《나이 들어도 아침이 기다려지는 사람이 있다》(106쪽 PDF) 추가 증정 · 2027년 1월 10일 마감 <a href="https://tumblbug.com/redasterisk" target="_blank" rel="noopener">펀딩 참여하기</a></p>
+          </div>
+          <span class="news-date">2026. 12. 17.</span>
+        </li>
+              </ul>
+
+      <details class="fold fold--news" id="newsMore">
+        <summary class="fold-sum">
+          <span class="fold-head">
+            <span class="fold-title">지난 소식 더 보기 (3건)</span>
+            <span class="fold-sub">펀딩 오픈(12.10) · 2027년 8대 영역 74강 출강 안내(상시 접수) · 고용24 NCS 확인강사 7개 직종 승인(12.)</span>
+          </span>
+          <span class="fold-toggle" aria-hidden="true"><span class="ft-a">자세히 보기</span><span class="ft-b">접기</span><span class="chev"></span></span>
+        </summary>
+        <div class="fold-body fold-body--news">
+      <ul class="news-list">
+<li class="news-item">
+          <span class="news-badge">펀딩 오픈</span>
+          <div>
+            <a class="news-title" href="https://tumblbug.com/redasterisk" target="_blank" rel="noopener">신간 『여기서 다시 생각해 보시오, 붉은 별표!』 텀블벅 펀딩 오픈</a>
+            <p class="news-meta">2026. 12. 10. ~ 2027. 1. 10. · <a href="https://tumblbug.com/redasterisk" target="_blank" rel="noopener">리워드 보기</a></p>
+          </div>
+          <span class="news-date">2026. 12. 10.</span>
+        </li>
+        <li class="news-item">
+          <span class="news-badge">출강 안내</span>
+          <div>
+            <a class="news-title" href="#contact">2027년 노후행복·은퇴설계·시니어 AI 8대 영역 74강 · 신년 인문학 특강 『인생 연주법』 출강 문의 접수</a>
+            <p class="news-meta">기관 일정과 대상·인원을 알려 주시면 맞춤 강좌를 제안해 드립니다. <a href="#contact">문의처 바로 연결</a></p>
+          </div>
+          <span class="news-date">상시 접수</span>
+        </li>
+        <li class="news-item">
+          <span class="news-badge">활동 소식</span>
+          <div>
+            <p class="news-title">고용24 NCS 확인강사 총 7개 직종 승인 완료</p>
+            <p class="news-meta">인사·조직 · 총무 · 일반사무 · 법무 · 사회복지서비스 · 의료기술지원 · 보건지원</p>
+          </div>
+          <span class="news-date">2026. 12.</span>
+        </li>
+      </ul>
+        </div>
+      </details>
+
     </div>
   </section>
 
@@ -1209,9 +1467,16 @@ a.news-title:hover{color:var(--gold)}
       <span class="eyebrow">Channel</span>
       <h2 class="sec-title">100세인생주치의 — 영상과 글</h2>
       <p class="sec-lead">최창보의 채널 ‘100세인생주치의’는 ‘백세인생 주치의’로도 검색됩니다. 강의에서 다 미처 말하지 못한 이야기를 영상과 글로 이어 가고, 네이버 지도에서 연구소를 직접 찾아오실 수도 있습니다.</p>
-      <details class="m-fold" id="chansFold" open>
-        <summary>채널 네 곳 바로가기<span class="m-ic" aria-hidden="true"></span></summary>
-      <div class="chans">
+      <details class="fold" id="chansFold">
+        <summary class="fold-sum">
+          <span class="fold-head">
+            <span class="fold-title">채널 네 곳 바로가기</span>
+            <span class="fold-sub">유튜브 @100years_oldlife · 네이버 블로그 100life_happylab · 네이버 카페 richwellsenior · 네이버 플레이스</span>
+          </span>
+          <span class="fold-toggle" aria-hidden="true"><span class="ft-a">자세히 보기</span><span class="ft-b">접기</span><span class="chev"></span></span>
+        </summary>
+        <div class="fold-body">
+          <div class="chans">
         <a class="chan" href="https://www.youtube.com/@100years_oldlife" target="_blank" rel="noopener">
           <span class="ico yt" aria-hidden="true">▶</span>
           <h3>유튜브 〈100세인생주치의〉</h3>
@@ -1237,6 +1502,7 @@ a.news-title:hover{color:var(--gold)}
           <p class="url">map.naver.com · 리치웰 산재보상 노후준비 연구소</p>
         </a>
       </div>
+        </div>
       </details>
     </div>
   </section>
@@ -1246,7 +1512,7 @@ a.news-title:hover{color:var(--gold)}
     <div class="wrap">
       <span class="eyebrow">FAQ</span>
       <h2 class="sec-title">자주 묻는 질문</h2>
-      <p class="sec-lead">기관 담당자와 수강생이 가장 많이 물으시는 것들입니다. 더 궁금한 점은 아래 문의처로 연락 주세요.</p>
+      <p class="sec-lead">기관 담당자와 수강생이 가장 많이 물으시는 것들입니다. 질문 오른쪽 ‘자세히 보기’를 누르면 답이 열립니다. 더 궁금한 점은 아래 문의처로 연락 주세요.</p>
       <div class="faq-list">
         <details class="faq-item">
           <summary>리치웰시니어연구소는 어떤 곳인가요?</summary>
@@ -1314,6 +1580,7 @@ a.news-title:hover{color:var(--gold)}
           </div>
         </dl>
         <a class="btn btn-gold" href="mailto:ccbkjs@hanmail.net?subject=%5B%EB%A6%AC%EC%B9%98%EC%9B%B0%EC%8B%9C%EB%8B%88%EC%96%B4%EC%97%B0%EA%B5%AC%EC%86%8C%5D%20%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98">이메일로 문의하기</a>
+        <a class="btn btn-ghost btn-tel" href="tel:0507-1373-8138">전화로 문의하기 · 0507-1373-8138</a>
         <p class="contact-note">표시된 번호는 네이버 플레이스 안심번호입니다. 통화가 어려우실 때는 이메일로 남겨 주시면 순서대로 답변드립니다. 한메일(ccbkjs@hanmail.net)로 보내 주시면 가장 빠르게 확인합니다.</p>
       </div>
     </div>
@@ -1353,6 +1620,7 @@ a.news-title:hover{color:var(--gold)}
   var grid = document.getElementById('grid');
   var countEl = document.getElementById('count');
   var qEl = document.getElementById('q');
+  var lecFold = document.getElementById('lecFold');
   var state = { area: 0, q: '' };
 
   function el(tag, cls, text){
@@ -1360,6 +1628,12 @@ a.news-title:hover{color:var(--gold)}
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
     return n;
+  }
+
+  function headerOffset(){
+    var hd = document.querySelector('.site-head');
+    var qb = document.getElementById('quickbar');
+    return (hd ? hd.offsetHeight : 0) + (qb ? qb.offsetHeight : 0) + 14;
   }
 
   // chips
@@ -1372,17 +1646,11 @@ a.news-title:hover{color:var(--gold)}
     b.appendChild(document.createTextNode(area.a === 0 ? '전체' : NUM[area.a-1] + ' ' + area.name));
     b.appendChild(el('span', 'n', String(area.n)));
     b.addEventListener('click', function(){
-      var same = (state.area === area.a);
       state.area = area.a;
       Array.prototype.forEach.call(chips.children, function(c){
         c.setAttribute('aria-pressed', String(Number(c.dataset.area) === state.area));
       });
       render();
-      if (isMobileFold()){
-        var fold = document.getElementById('lecFold');
-        if (fold && fold.open && same) { fold.open = false; fold.dataset.touched = '1'; }
-        else openFold('lecFold');
-      }
     });
     return b;
   }
@@ -1430,9 +1698,22 @@ a.news-title:hover{color:var(--gold)}
     countEl.textContent = label;
   }
 
-  qEl.addEventListener('input', function(){
-    state.q = qEl.value; render();
-    if (qEl.value.trim() && isMobileFold()) openFold('lecFold');
+  qEl.addEventListener('input', function(){ state.q = qEl.value; render(); });
+
+  // 인기 주제 버튼 → 74강 접기 펼치고 검색
+  Array.prototype.forEach.call(document.querySelectorAll('.topic-btn'), function(b){
+    b.addEventListener('click', function(){
+      state.area = 0;
+      Array.prototype.forEach.call(chips.children, function(c){
+        c.setAttribute('aria-pressed', String(Number(c.dataset.area) === 0));
+      });
+      qEl.value = b.dataset.q || '';
+      state.q = qEl.value;
+      render();
+      if (lecFold) lecFold.open = true;
+      var sec = document.getElementById('lectures');
+      if (sec) window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY - headerOffset(), behavior: 'smooth' });
+    });
   });
 
   // mobile menu
@@ -1449,31 +1730,46 @@ a.news-title:hover{color:var(--gold)}
     });
   });
 
-  // 모바일 아코디언 — 데스크톱은 항상 펼침, 모바일은 접힌 상태로 시작
-  var folds = document.querySelectorAll('details.m-fold');
-  function isMobileFold(){ return window.matchMedia('(max-width:768px)').matches; }
-  function openFold(id){
-    if (!id) return;
-    var d = document.getElementById(id);
-    if (d && isMobileFold()) { d.open = true; d.dataset.touched = '1'; }
+  // 해시(#ebooks 등)로 들어오면 해당 <details> 펼치기
+  function openFromHash(){
+    if (!location.hash) return;
+    var t = null;
+    try { t = document.querySelector(location.hash); } catch(e){ return; }
+    if (!t) return;
+    var d = (t.tagName === 'DETAILS') ? t : (t.closest ? t.closest('details') : null);
+    if (d) d.open = true;
   }
-  Array.prototype.forEach.call(folds, function(d){
-    var s = d.querySelector('summary');
-    if (s) s.addEventListener('click', function(){ d.dataset.touched = '1'; });
-  });
-  function syncFolds(){
-    Array.prototype.forEach.call(folds, function(d){
-      if (isMobileFold()) { if (!d.dataset.touched) d.open = false; }
-      else { d.open = true; }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+
+  // quickbar — 현재 섹션 표시
+  var qbLinks = Array.prototype.slice.call(document.querySelectorAll('.quickbar a[data-spy]'));
+  var spyIds = qbLinks.map(function(a){ return a.dataset.spy; });
+  var ticking = false;
+  function spy(){
+    ticking = false;
+    var y = window.scrollY + headerOffset() + 40;
+    var docH = document.documentElement.scrollHeight;
+    var current = '';
+    spyIds.forEach(function(id){
+      var s = document.getElementById(id);
+      if (!s) return;
+      var top = s.getBoundingClientRect().top + window.scrollY;
+      var nxt = s.nextElementSibling;
+      var end = (nxt && nxt.tagName === 'SECTION') ? nxt.getBoundingClientRect().top + window.scrollY : docH + 1;
+      if (y >= top && y < end) current = id;
     });
+    qbLinks.forEach(function(a){ a.classList.toggle('is-active', a.dataset.spy === current); });
   }
-  syncFolds();
-  var mqFold = window.matchMedia('(max-width:768px)');
-  if (mqFold.addEventListener) mqFold.addEventListener('change', syncFolds);
-  else if (mqFold.addListener) mqFold.addListener(syncFolds);
+  window.addEventListener('scroll', function(){
+    if (!ticking){ ticking = true; window.requestAnimationFrame(spy); }
+  }, { passive: true });
+  window.addEventListener('resize', spy);
+  spy();
 
   render();
 })();
+
 </script>
 </body>
 </html>
