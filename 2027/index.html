@@ -109,7 +109,8 @@ main{
   -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
   box-shadow:0 0 0 5px rgba(14,26,43,.26), 0 12px 36px rgba(0,0,0,.5), 0 0 38px rgba(236,212,158,.34);
   cursor:pointer; -webkit-tap-highlight-color:transparent;
-  transition:opacity .32s ease, visibility 0s linear 0s, box-shadow .25s ease, transform .2s ease;
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .32s ease, visibility 0s linear .32s, box-shadow .25s ease, transform .2s ease;
 }
 .play-btn::before{
   content:""; position:absolute; inset:5px; border-radius:50%;
@@ -124,10 +125,41 @@ main{
 .play-btn:hover svg{transform:scale(1.06)}
 .play-btn:active{transform:translate(-50%,-50%) scale(.96)}
 .play-btn:focus-visible{outline:2px solid var(--gold-bright); outline-offset:4px}
-.stage.is-playing .play-btn,
-.stage.is-ended .play-btn{
-  opacity:0; visibility:hidden; pointer-events:none;
-  transition:opacity .32s ease, visibility 0s linear .32s;
+/* 기본은 숨김 — 자동 재생이 모두 막힌 예외 브라우저·일시정지 때만 중앙 골드 ▶ 표시 */
+.stage.is-tap .play-btn{
+  opacity:1; visibility:visible; pointer-events:auto;
+  transition:opacity .32s ease, visibility 0s linear 0s, box-shadow .25s ease, transform .2s ease;
+}
+
+/* ── 무음 자동 재생 중 모서리의 작은 '소리 켜기' 버튼 ───────────────── */
+.sound-btn{
+  -webkit-appearance:none; appearance:none;
+  position:absolute; top:10px; right:10px; z-index:3;
+  display:inline-flex; align-items:center; gap:6px;
+  margin:0; padding:7px 12px 7px 10px;
+  border:1px solid rgba(234,206,152,.8); border-radius:999px;
+  background:rgba(8,17,30,.6);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  color:var(--gold-pale); font-family:var(--sans); font-weight:600;
+  font-size:clamp(.68rem,2.7vw,.76rem); line-height:1; letter-spacing:.06em;
+  box-shadow:0 6px 18px rgba(0,0,0,.4), inset 0 0 0 1px rgba(212,180,117,.14);
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+  opacity:0; visibility:hidden; pointer-events:none; transform:translateY(-4px);
+  transition:opacity .35s ease, visibility 0s linear .35s, transform .35s ease, background .2s;
+}
+.stage.is-muted .sound-btn{
+  opacity:1; visibility:visible; pointer-events:auto; transform:none;
+  transition:opacity .35s ease, visibility 0s linear 0s, transform .35s ease, background .2s;
+  animation:soundGlow 2.8s ease-in-out infinite;
+}
+.sound-btn svg{width:14px; height:14px; flex:none; display:block}
+.sound-btn span{display:block; padding-top:1px}
+.sound-btn:hover{background:rgba(16,31,52,.8)}
+.sound-btn:active{transform:scale(.96)}
+.sound-btn:focus-visible{outline:2px solid var(--gold-bright); outline-offset:3px}
+@keyframes soundGlow{
+  0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.4), inset 0 0 0 1px rgba(212,180,117,.14), 0 0 0 0 rgba(236,211,160,0)}
+  50%{box-shadow:0 6px 18px rgba(0,0,0,.4), inset 0 0 0 1px rgba(212,180,117,.14), 0 0 14px 1px rgba(236,211,160,.34)}
 }
 
 /* ── 엔딩 카드 (영상이 끝나면 두 버튼만 깔끔하게) ─────────────────── */
@@ -204,7 +236,8 @@ main{
 
 @media (prefers-reduced-motion: reduce){
   .stage-wrap{animation:none}
-  .ending,.ending > *,.play-btn{transition-duration:.01s; transition-delay:0s !important}
+  .ending,.ending > *,.play-btn,.sound-btn{transition-duration:.01s; transition-delay:0s !important}
+  .stage.is-muted .sound-btn{animation:none}
 }
 </style>
 </head>
@@ -212,7 +245,7 @@ main{
 <main>
   <div class="stage-wrap">
     <div class="stage" id="stage">
-      <video id="greet" controls playsinline preload="metadata" poster="poster-2027.jpg" width="1080" height="1080" aria-label="2027 정미년 새해 인사 — 18초 영상 연하장">
+      <video id="greet" controls playsinline muted preload="auto" poster="poster-2027.jpg" width="1080" height="1080" aria-label="2027 정미년 새해 인사 — 18초 영상 연하장">
         <source src="greeting-2027.mp4" type="video/mp4">
         이 브라우저에서는 영상을 재생할 수 없습니다. <a href="greeting-2027.mp4">영상 파일 열기</a>
       </video>
@@ -228,6 +261,14 @@ main{
           </defs>
           <path d="M7.6 4.9v14.2c0 .84.92 1.35 1.63.9l11.5-7.1c.68-.42.68-1.4 0-1.82L9.23 4c-.71-.45-1.63.06-1.63.9z" fill="url(#playGold)"/>
         </svg>
+      </button>
+
+      <button id="soundBtn" class="sound-btn" type="button" aria-label="소리 켜기">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4h3.3L11.6 6v12l-4.3-3.4H4z" fill="currentColor"/>
+          <path d="M15 9.1a4.1 4.1 0 0 1 0 5.8M17.6 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>소리 켜기</span>
       </button>
 
       <div class="ending" id="ending" aria-hidden="true">
@@ -256,30 +297,94 @@ main{
   var ending = document.getElementById('ending');
   var playBtn = document.getElementById('playBtn');
   var replayEnd = document.getElementById('replayEnd');
+  var soundBtn = document.getElementById('soundBtn');
   if(!v || !stage || !ending) return;
 
-  function play(reset){
+  var userActed = false;
+
+  function clearEnding(){
     stage.classList.remove('is-ended');
     ending.setAttribute('aria-hidden','true');
-    if (reset) { try { v.currentTime = 0; } catch(e){} }
-    var p = v.play();
-    if (p && p.catch) p.catch(function(){});
+  }
+  function syncSound(){
+    // 무음으로 재생 중일 때만 '소리 켜기' 버튼 표시
+    var show = v.muted && !v.paused && !v.ended && stage.classList.contains('is-playing');
+    stage.classList.toggle('is-muted', show);
+  }
+  function showTap(){
+    stage.classList.remove('is-playing','is-muted');
+    stage.classList.add('is-tap');
   }
 
-  if (playBtn) playBtn.addEventListener('click', function(){ play(v.ended); });
-  if (replayEnd) replayEnd.addEventListener('click', function(){ play(true); });
+  // ① 소리 있는 자동 재생 시도 → 막히면 ② 무음 자동 재생으로 즉시 전환
+  //    → 무음마저 막힌 예외 브라우저에서만 ③ 중앙 골드 ▶ 시작 버튼
+  function autoplay(){
+    v.muted = false;
+    var p = null;
+    try { p = v.play(); } catch(e){}
+    if (!p || !p.then) { syncSound(); return; }
+    p.then(function(){ syncSound(); }, function(){
+      if (!v.paused || v.ended) return;
+      v.muted = true;
+      var p2 = null;
+      try { p2 = v.play(); } catch(e){}
+      if (p2 && p2.then) {
+        p2.then(function(){ syncSound(); }, function(){
+          if (v.paused && !v.ended) { v.muted = false; showTap(); }
+        });
+      } else { syncSound(); }
+    });
+  }
+
+  // 사용자 탭(제스처)으로 소리를 켜고 재생 — restart=true면 처음부터
+  function playWithSound(restart){
+    userActed = true;
+    clearEnding();
+    v.muted = false;
+    if (restart) { try { v.currentTime = 0; } catch(e){} }
+    stage.classList.remove('is-tap');
+    var p = null;
+    try { p = v.play(); } catch(e){}
+    if (p && p.then) {
+      p.then(function(){ syncSound(); }, function(){
+        if (v.paused && !v.ended) showTap();
+      });
+    }
+    syncSound();
+  }
+
+  if (playBtn) playBtn.addEventListener('click', function(){ playWithSound(v.ended); });
+  if (replayEnd) replayEnd.addEventListener('click', function(){ playWithSound(true); });
+  if (soundBtn) soundBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    userActed = true;
+    v.muted = false;
+    var p = null;
+    try { p = v.play(); } catch(e){}
+    if (p && p.then) {
+      p.then(function(){ syncSound(); }, function(){
+        if (v.paused && !v.ended) showTap();
+      });
+    }
+    syncSound();
+  });
 
   v.addEventListener('play', function(){
+    clearEnding();
+    stage.classList.remove('is-tap');
     stage.classList.add('is-playing');
-    stage.classList.remove('is-ended');
-    ending.setAttribute('aria-hidden','true');
+    syncSound();
   });
+  v.addEventListener('playing', syncSound);
+  v.addEventListener('volumechange', syncSound);
   v.addEventListener('pause', function(){
-    if (v.ended || stage.classList.contains('is-ended')) return;
-    stage.classList.remove('is-playing');
+    if (v.ended) return;
+    // 일시정지하면 중앙 골드 ▶ 로 이어 보기
+    stage.classList.remove('is-playing','is-muted');
+    stage.classList.add('is-tap');
   });
   v.addEventListener('ended', function(){
-    stage.classList.remove('is-playing');
+    stage.classList.remove('is-playing','is-muted','is-tap');
     stage.classList.add('is-ended');
     ending.setAttribute('aria-hidden','false');
   });
@@ -287,8 +392,15 @@ main{
   // 엔딩 카드 빈 곳을 누르면 처음부터 다시 재생
   ending.addEventListener('click', function(e){
     if (e.target.closest('a,button')) return;
-    play(true);
+    playWithSound(true);
   });
+
+  // 백그라운드 탭에서 열렸다가 돌아오면 자동 재생 한 번 더 시도
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'visible' && !userActed && v.paused && !v.ended && v.currentTime < 0.05) autoplay();
+  });
+
+  autoplay();
 })();
 </script>
 </body>
