@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://richwell.kr/2027/">
 <meta property="og:title" content="2027 정미년 새해 인사 · 최창보 올림">
 <meta property="og:description" content="아침은 기다리는 마음이 먼저 밝아지는 것입니다. 새해 복 많이 받으세요.">
-<meta property="og:image" content="https://richwell.kr/2027/og-2027.jpg">
+<meta property="og:image" content="https://richwell.kr/2027/og-2027.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2027 정미년 새해 인사 · 최창보 올림">
 <meta name="twitter:description" content="아침은 기다리는 마음이 먼저 밝아지는 것입니다. 새해 복 많이 받으세요.">
-<meta name="twitter:image" content="https://richwell.kr/2027/og-2027.jpg">
+<meta name="twitter:image" content="https://richwell.kr/2027/og-2027.jpg?v=2">
 <meta name="twitter:image:alt" content="2027 정미년 새해 인사 — 해돋이와 함께한 리치웰시니어연구소 연하장">
 <script type="application/ld+json">
 {
@@ -34,7 +34,7 @@
   "url": "https://richwell.kr/2027/",
   "inLanguage": "ko",
   "description": "아침은 기다리는 마음이 먼저 밝아지는 것입니다. 새해 복 많이 받으세요.",
-  "image": "https://richwell.kr/2027/og-2027.jpg",
+  "image": "https://richwell.kr/2027/og-2027.jpg?v=2",
   "author": {
     "@type": "Person",
     "name": "최창보",
@@ -49,18 +49,10 @@
 }
 </script>
 <style>
-@font-face{
-  font-family:'RW Serif 2027';
-  src:url('serif-2027.woff2') format('woff2');
-  font-weight:200 900;
-  font-style:normal;
-  font-display:swap;
-}
 :root{
-  --navy:#0E1A2B; --navy-deep:#08111E; --navy-soft:#16283F;
+  --navy:#0E1A2B; --navy-deep:#08111E;
   --gold:#D4B475; --gold-bright:#ECD3A0; --gold-pale:#F6E7C5;
-  --ivory:#F7EFE0; --ink-soft:#D9E0E9; --muted:#8FA3BA;
-  --serif:'RW Serif 2027','Noto Serif CJK KR','Noto Serif KR','Nanum Myeongjo','AppleMyungjo','Batang',serif;
+  --ivory:#F7EFE0; --muted:#8FA3BA;
   --sans:'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic','맑은 고딕',sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -78,50 +70,22 @@ body{
   -moz-osx-font-smoothing:grayscale;
   overflow-x:hidden;
 }
-/* 얇은 금색 이중 테두리 (화면 가장자리) */
-.frame{position:fixed; inset:9px; border:1px solid rgba(212,180,117,.30); border-radius:3px; pointer-events:none; z-index:5}
-.frame::after{content:""; position:absolute; inset:5px; border:1px solid rgba(212,180,117,.10); border-radius:2px}
 
+/* 화면 전체: 1:1 영상 한가운데 + 하단 한 줄 링크 */
 main{
-  position:relative; z-index:1;
-  max-width:620px; margin:0 auto;
-  padding:clamp(38px,9vw,64px) clamp(15px,4.5vw,40px) 44px;
-  text-align:center;
+  min-height:100vh; min-height:100dvh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:clamp(14px,2.4vh,22px);
+  padding:clamp(14px,4vw,28px) clamp(12px,4vw,24px) calc(clamp(14px,4vw,28px) + env(safe-area-inset-bottom,0px));
 }
-
-.head{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.eyebrow{
-  margin:0; text-indent:.34em;
-  font-family:var(--serif); font-weight:600;
-  font-size:clamp(.66rem,2.9vw,.8rem);
-  letter-spacing:.34em;
-  color:var(--gold);
-}
-h1{
-  margin:16px 0 0;
-  font-family:var(--serif); font-weight:600;
-  font-size:clamp(2rem,8.8vw,2.95rem);
-  line-height:1.34; letter-spacing:.02em;
-  color:#E9D2A0;
-  background:linear-gradient(180deg,#FAEAC4 0%,#E5C688 44%,#C59B57 100%);
-  -webkit-background-clip:text; background-clip:text;
-  -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 2px 12px rgba(0,0,0,.5));
-}
-.orn{
-  display:flex; align-items:center; justify-content:center; gap:11px;
-  width:176px; margin:20px auto 0;
-}
-.orn::before,.orn::after{content:""; height:1px; flex:1}
-.orn::before{background:linear-gradient(90deg, rgba(212,180,117,0), var(--gold))}
-.orn::after{background:linear-gradient(90deg, var(--gold), rgba(212,180,117,0))}
-.orn i{display:block; width:7px; height:7px; background:var(--gold-bright); transform:rotate(45deg)}
 
 .stage-wrap{
-  margin:26px auto 0; padding:7px;
+  width:min(92vw, 560px, calc(100vh - 118px));
+  width:min(92vw, 560px, calc(100dvh - 118px));
+  padding:7px;
   border:1px solid rgba(212,180,117,.36); border-radius:5px;
   background:linear-gradient(180deg, rgba(212,180,117,.06), rgba(212,180,117,.015));
-  animation:rise 1s .08s cubic-bezier(.2,.7,.2,1) both;
+  animation:rise .9s cubic-bezier(.2,.7,.2,1) both;
 }
 .stage{
   position:relative; overflow:hidden; border-radius:2px;
@@ -133,9 +97,42 @@ h1{
   background:#050B14; vertical-align:top;
 }
 
-/* ── 엔딩 카드 (영상이 끝나면 자연스럽게 떠오름) ───────────────── */
+/* ── 시작 ▶ 버튼 (반투명 딥네이비 유리 + 샴페인골드 이중 테두리) ──────── */
+.play-btn{
+  -webkit-appearance:none; appearance:none;
+  position:absolute; left:50%; top:50%; z-index:2;
+  width:clamp(84px, 24vw, 108px); aspect-ratio:1/1;
+  margin:0; padding:0; transform:translate(-50%,-50%);
+  display:flex; align-items:center; justify-content:center;
+  border:1.5px solid rgba(240,220,175,.92); border-radius:50%;
+  background:radial-gradient(circle at 50% 34%, rgba(22,42,72,.62), rgba(7,15,29,.76));
+  -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+  box-shadow:0 0 0 5px rgba(14,26,43,.26), 0 12px 36px rgba(0,0,0,.5), 0 0 38px rgba(236,212,158,.34);
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:opacity .32s ease, visibility 0s linear 0s, box-shadow .25s ease, transform .2s ease;
+}
+.play-btn::before{
+  content:""; position:absolute; inset:5px; border-radius:50%;
+  border:1px solid rgba(212,180,117,.42); pointer-events:none;
+}
+.play-btn svg{
+  width:38%; height:38%; margin-left:6%; display:block;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));
+  transition:transform .2s ease;
+}
+.play-btn:hover{box-shadow:0 0 0 5px rgba(14,26,43,.26), 0 14px 40px rgba(0,0,0,.55), 0 0 50px rgba(236,212,158,.52)}
+.play-btn:hover svg{transform:scale(1.06)}
+.play-btn:active{transform:translate(-50%,-50%) scale(.96)}
+.play-btn:focus-visible{outline:2px solid var(--gold-bright); outline-offset:4px}
+.stage.is-playing .play-btn,
+.stage.is-ended .play-btn{
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .32s ease, visibility 0s linear .32s;
+}
+
+/* ── 엔딩 카드 (영상이 끝나면 두 버튼만 깔끔하게) ─────────────────── */
 .ending{
-  position:absolute; inset:0; z-index:3;
+  position:absolute; inset:0; z-index:4;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   padding:clamp(16px,5.5%,34px);
   background:
@@ -161,34 +158,16 @@ h1{
   transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);
 }
 .stage.is-ended .ending > *{opacity:1; transform:none}
-.stage.is-ended .ending-brand{transition-delay:.18s}
-.stage.is-ended .ending-rule{transition-delay:.30s}
-.stage.is-ended .ending-msg{transition-delay:.40s}
-.stage.is-ended .ending-btns{transition-delay:.62s}
+.stage.is-ended .ending-rule{transition-delay:.16s}
+.stage.is-ended .ending-btns{transition-delay:.32s}
 
-.ending-brand{
-  margin:0; text-indent:.3em;
-  font-family:var(--serif); font-weight:600;
-  font-size:clamp(.58rem,2.45vw,.78rem);
-  letter-spacing:.3em; color:var(--gold);
-  text-transform:uppercase;
-}
 .ending-rule{
-  display:block; width:44px; height:1px; margin:12px 0 0;
+  display:block; width:46px; height:1px; margin:0 0 clamp(16px,5%,26px);
   background:linear-gradient(90deg, rgba(212,180,117,0), var(--gold) 50%, rgba(212,180,117,0));
-}
-.ending-msg{
-  margin:14px 0 0;
-  font-family:var(--serif); font-weight:500;
-  font-size:clamp(.8rem,3.4vw,1.1rem);
-  line-height:1.9; letter-spacing:.02em;
-  color:#F6EFE0;
-  word-break:keep-all; text-wrap:balance;
-  text-shadow:0 1px 8px rgba(0,0,0,.45);
 }
 .ending-btns{
   display:flex; flex-direction:column; gap:10px;
-  width:min(292px,100%); margin-top:clamp(16px,5%,26px);
+  width:min(292px,100%);
 }
 .btn{
   -webkit-appearance:none; appearance:none;
@@ -198,6 +177,7 @@ h1{
   font-family:var(--sans); font-weight:600;
   font-size:clamp(.86rem,3.4vw,.95rem); letter-spacing:.06em;
   text-decoration:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  white-space:nowrap;
   transition:background .25s, color .25s, border-color .25s, box-shadow .25s, transform .15s;
 }
 .btn svg{width:1.06em; height:1.06em; flex:none}
@@ -210,82 +190,26 @@ h1{
 .btn:active{transform:scale(.985)}
 .btn:focus-visible{outline:2px solid var(--gold-bright); outline-offset:3px}
 
-.hint{
-  display:flex; align-items:center; justify-content:center; gap:.5em;
-  margin:16px 0 0;
-  font-size:clamp(.8rem,3.3vw,.93rem); letter-spacing:.03em;
-  color:var(--gold-bright);
-  animation:rise 1s .16s cubic-bezier(.2,.7,.2,1) both;
-}
-.hint svg{width:1.08em; height:1.08em; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
-
-.poem{
-  margin:36px auto 0; padding:0;
-  font-family:var(--serif); font-weight:400;
-  font-size:clamp(.96rem,3.95vw,1.1rem);
-  line-height:2.1; letter-spacing:.03em;
-  color:var(--ink-soft);
-}
-.sign{
-  margin:22px 0 0;
-  font-family:var(--serif); font-weight:500;
-  font-size:clamp(.9rem,3.6vw,1rem);
-  letter-spacing:.1em; color:var(--gold-bright);
-}
-.actions{margin-top:32px; display:flex; justify-content:center}
-.replay{
-  -webkit-appearance:none; appearance:none;
-  display:inline-flex; align-items:center; justify-content:center; gap:.55em;
-  min-height:50px; padding:.7em 2em;
-  border-radius:999px; border:1px solid rgba(212,180,117,.62);
-  background:rgba(212,180,117,.05);
-  color:var(--gold-bright);
-  font-family:var(--sans); font-weight:500;
-  font-size:clamp(.88rem,3.5vw,.96rem); letter-spacing:.12em;
-  cursor:pointer; -webkit-tap-highlight-color:transparent;
-  transition:background .25s, color .25s, border-color .25s, box-shadow .25s, transform .15s;
-}
-.replay svg{width:1.08em; height:1.08em; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
-.replay:hover{background:rgba(212,180,117,.15)}
-.replay:active{transform:scale(.98)}
-.replay:focus-visible{outline:2px solid var(--gold-bright); outline-offset:3px}
-.replay.is-ready{
-  background:linear-gradient(180deg,#F3DEAC 0%,#CFA663 100%);
-  border-color:transparent; color:#0E1A2B;
-  box-shadow:0 10px 28px rgba(212,180,117,.30);
-}
-.home{margin:30px 0 0; font-size:clamp(.76rem,3vw,.84rem)}
+/* ── 하단 링크 한 줄 ─────────────────────────────────────────────── */
+.home{margin:0; font-size:clamp(.72rem,2.8vw,.8rem); line-height:1; letter-spacing:.08em; white-space:nowrap}
 .home a{
-  color:var(--muted); text-decoration:none; letter-spacing:.05em;
-  border-bottom:1px solid rgba(143,163,186,.38); padding-bottom:3px;
-  transition:color .2s, border-color .2s;
+  display:inline-block; padding:6px 4px;
+  color:#93A6BC; text-decoration:none;
+  transition:color .2s;
 }
-.home a:hover,.home a:focus-visible{color:var(--gold-bright); border-color:rgba(212,180,117,.65)}
+.home a:hover,.home a:focus-visible{color:var(--gold-bright); outline:none}
+.home a:focus-visible{text-decoration:underline; text-underline-offset:4px}
 
 @keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
-.stage-wrap,.hint,.poem,.sign,.actions,.home{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
-.stage-wrap{animation-delay:.08s}
-.hint{animation-delay:.16s}
-.poem{animation-delay:.22s}
-.sign{animation-delay:.28s}
-.actions{animation-delay:.34s}
-.home{animation-delay:.4s}
 
 @media (prefers-reduced-motion: reduce){
-  .head,.stage-wrap,.hint,.poem,.sign,.actions,.home{animation:none}
-  .ending,.ending > *{transition-duration:.01s; transition-delay:0s !important}
+  .stage-wrap{animation:none}
+  .ending,.ending > *,.play-btn{transition-duration:.01s; transition-delay:0s !important}
 }
 </style>
 </head>
 <body>
-<div class="frame" aria-hidden="true"></div>
 <main>
-  <header class="head">
-    <p class="eyebrow">2027 · SEASON'S GREETINGS</p>
-    <h1>새해 복 많이 받으세요</h1>
-    <div class="orn" aria-hidden="true"><i></i></div>
-  </header>
-
   <div class="stage-wrap">
     <div class="stage" id="stage">
       <video id="greet" controls playsinline preload="metadata" poster="poster-2027.jpg" width="1080" height="1080" aria-label="2027 정미년 새해 인사 — 18초 영상 연하장">
@@ -293,10 +217,21 @@ h1{
         이 브라우저에서는 영상을 재생할 수 없습니다. <a href="greeting-2027.mp4">영상 파일 열기</a>
       </video>
 
+      <button id="playBtn" class="play-btn" type="button" aria-label="소리와 함께 영상 재생">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="playGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFF2D2"/>
+              <stop offset=".52" stop-color="#ECD19B"/>
+              <stop offset="1" stop-color="#C79C59"/>
+            </linearGradient>
+          </defs>
+          <path d="M7.6 4.9v14.2c0 .84.92 1.35 1.63.9l11.5-7.1c.68-.42.68-1.4 0-1.82L9.23 4c-.71-.45-1.63.06-1.63.9z" fill="url(#playGold)"/>
+        </svg>
+      </button>
+
       <div class="ending" id="ending" aria-hidden="true">
-        <p class="ending-brand">RICHWELL SENIOR INSTITUTE</p>
         <span class="ending-rule" aria-hidden="true"></span>
-        <p class="ending-msg">한 해 동안 보내주신 따뜻한 마음에 감사드리며,<br>새해에도 건강과 평안이 함께하시길 바랍니다.</p>
         <div class="ending-btns">
           <button id="replayEnd" class="btn btn-outline" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
@@ -311,23 +246,7 @@ h1{
     </div>
   </div>
 
-  <p class="hint">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5a1 1 0 0 0 1 1h3l4.2 3.4a.6.6 0 0 0 1-.5V6.1a.6.6 0 0 0-1-.5L8 9H5a1 1 0 0 0-1 1z"/><path d="M16.2 8.8a4.6 4.6 0 0 1 0 6.4"/><path d="M18.9 6.3a8.2 8.2 0 0 1 0 11.4"/></svg>
-    화면을 눌러 소리와 함께 감상하세요
-  </p>
-
-  <blockquote class="poem">아침은<br>해가 떠서 오는 것이 아니라<br>기다리는 마음이<br>먼저 밝아지는 것이다</blockquote>
-
-  <p class="sign">시인 · 법학박사 최창보 올림</p>
-
-  <div class="actions">
-    <button id="replay" class="replay" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-      다시 보기
-    </button>
-  </div>
-
-  <p class="home"><a href="/">리치웰시니어연구소 홈페이지 →</a></p>
+  <p class="home"><a href="/">리치웰시니어연구소 →</a></p>
 </main>
 
 <script>
@@ -335,44 +254,40 @@ h1{
   var v = document.getElementById('greet');
   var stage = document.getElementById('stage');
   var ending = document.getElementById('ending');
-  var btn = document.getElementById('replay');
-  var btnEnd = document.getElementById('replayEnd');
+  var playBtn = document.getElementById('playBtn');
+  var replayEnd = document.getElementById('replayEnd');
   if(!v || !stage || !ending) return;
 
-  function scrollToVideo(){
-    var r = v.getBoundingClientRect();
-    var h = window.innerHeight || document.documentElement.clientHeight;
-    if (r.top < 0 || r.bottom > h) {
-      try { v.scrollIntoView({behavior:'smooth', block:'center'}); } catch(e){ v.scrollIntoView(); }
-    }
-  }
-  function replayFromStart(){
+  function play(reset){
     stage.classList.remove('is-ended');
     ending.setAttribute('aria-hidden','true');
-    try { v.currentTime = 0; } catch(e){}
+    if (reset) { try { v.currentTime = 0; } catch(e){} }
     var p = v.play();
     if (p && p.catch) p.catch(function(){});
-    scrollToVideo();
-  }
-  function showEnding(){
-    if (btn) btn.classList.add('is-ready');
-    ending.setAttribute('aria-hidden','false');
-    stage.classList.add('is-ended');
-  }
-  function hideEnding(){
-    if (btn) btn.classList.remove('is-ready');
-    ending.setAttribute('aria-hidden','true');
-    stage.classList.remove('is-ended');
   }
 
-  if (btn) btn.addEventListener('click', replayFromStart);
-  if (btnEnd) btnEnd.addEventListener('click', replayFromStart);
-  v.addEventListener('ended', showEnding);
-  v.addEventListener('play', hideEnding);
-  // 영상이 끝난 상태에서 사용자가 영상 영역을 다시 누르면(오버레이 위 클릭) 처음부터 재생
+  if (playBtn) playBtn.addEventListener('click', function(){ play(v.ended); });
+  if (replayEnd) replayEnd.addEventListener('click', function(){ play(true); });
+
+  v.addEventListener('play', function(){
+    stage.classList.add('is-playing');
+    stage.classList.remove('is-ended');
+    ending.setAttribute('aria-hidden','true');
+  });
+  v.addEventListener('pause', function(){
+    if (v.ended || stage.classList.contains('is-ended')) return;
+    stage.classList.remove('is-playing');
+  });
+  v.addEventListener('ended', function(){
+    stage.classList.remove('is-playing');
+    stage.classList.add('is-ended');
+    ending.setAttribute('aria-hidden','false');
+  });
+
+  // 엔딩 카드 빈 곳을 누르면 처음부터 다시 재생
   ending.addEventListener('click', function(e){
     if (e.target.closest('a,button')) return;
-    replayFromStart();
+    play(true);
   });
 })();
 </script>
